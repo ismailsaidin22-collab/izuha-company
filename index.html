@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#7C3AED">
+<meta name="theme-color" content="#0284C7">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32.png">
 <link rel="apple-touch-icon" href="icon/apple-touch-icon.png">
@@ -89,8 +89,8 @@ body.preview-on .pubbar{display:block}
 #nav button{flex:1;border:0;background:none;font-size:11px;font-weight:700;color:#64748B;cursor:pointer}
 #nav button.on{color:var(--p)}#nav button span{display:block;font-size:22px}
 #waf{position:fixed;right:10px;bottom:90px;z-index:80;background:#22c55e;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.3)}
-#splash{position:fixed;inset:0;background:linear-gradient(180deg,var(--g1),var(--g2),var(--g3));z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:24px;text-align:center}
-#splash button{background:#fff;color:var(--deep);border:0;padding:16px 26px;border-radius:999px;font-size:18px;font-weight:900;cursor:pointer;margin-top:18px}
+#splash{position:fixed;inset:0;background:linear-gradient(180deg,#0284C7,#0891B2,#06B6D4);z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:24px;text-align:center}
+#splash button{background:#fff;color:#0C4A6E;border:0;padding:16px 26px;border-radius:999px;font-size:18px;font-weight:900;cursor:pointer;margin-top:18px}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px}
 #modal .card{width:100%;max-width:480px;max-height:90vh;overflow:auto}
 #toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;z-index:600;display:none;max-width:90%}
@@ -309,7 +309,7 @@ var OWNER_TABS=['dash','order','quote','req','ai','log'];
 var AIS=[['CEO','AI CEO','👑','#7C3AED','Pusat komando, bagi tugas.'],['SURVEYOR','AI Surveyor','🔍','#2563EB','Tanya kebutuhan pembeli.'],['STRATEGIST','AI Strategist','🧠','#4F46E5','Spek + draft harga.'],['PM','AI Project Manager','📋','#334155','Bagi tugas bangun aplikasi.'],['MARKETING','AI Marketing','📣','#DB2777','Caption jualan, promosi.'],['CREATIVE','AI Creative','🎨','#D97706','Konsep poster, mockup.'],['EXECUTOR','AI Executor','🚀','#059669','Kode, SETELAH approval.'],['ANALYST','AI Analyst','📊','#0891B2','Laporan dari data.'],['CS','AI Communication','💬','#0D9488','Draft balasan WA.']];
 var DEF=[['penjualan','Depot Air Galon',2500000,'Pesan galon 1 klik, login karyawan, rekap order. Produk contoh No.1, sudah jalan.','💧'],['penjualan','WarungKu - Kasir Warung',750000,'Kasir warung, catat hutang, stok barang, rekap harian.','🏪'],['penjualan','LaundryKu - Aplikasi Laundry',850000,'Terima order laundry, status cucian, hitung kiloan otomatis.','👕'],['penjualan','BarberKu - Booking Salon/Barber',750000,'Booking antrian, daftar layanan, harga jasa.','💈'],['penjualan','BengkelKu - Bengkel & Cuci Motor',850000,'Antrian bengkel, riwayat servis, reminder servis.','🛵'],['penjualan','PulsaKu - Jualan Pulsa & Token',650000,'Katalog pulsa, token, top up, rekap penjualan.','📱'],['game','Game Hafalan Hadist Anak',500000,'15 hadist anak SD, hafalan + kuis, ada poster hadist.','📖'],['game','Game Huruf Hijaiyah',450000,'Belajar hijaiyah sambil main, tebak huruf, suara.','🔤'],['game','Game Matematika Anak SD',450000,'Tambah kurang kali bagi, level 1-6, ada skor.','🧮'],['game','Game Surah Pendek',500000,'Hafalan Al-Fatihah sampai An-Nas, audio + kuis.','🕌']].map(function(a,i){return {id:'d'+(i+1),kat:a[0],nama:a[1],harga:a[2],desc:a[3],icon:a[4],urut:i};});
 
-var S={owner:false,preview:false,fb:false,filter:'all',q:'',role:'CEO',tab:'home',hist:['home'],seeded:false,bintang:0,tema:'izuha'};
+var S={owner:false,preview:false,fb:false,filter:'all',q:'',role:'CEO',tab:'home',hist:['home'],seeded:false,bintang:0,tema:'ocean'};
 var D={katalog:DEF,pesanan:[],quotes:[],request:[],kritik:[],nilai:[],nilaiPub:[],logs:[]};
 var db=null,auth=null,unsubs=[],timer=null;
 
@@ -383,7 +383,7 @@ async function logout(){try{if(auth)await auth.signOut();}catch(e){}S.owner=fals
 function lihatPublik(){S.preview=true;updateUI();showTab('home');}
 
 // ===== UI =====
-function masuk(){try{var u=new SpeechSynthesisUtterance('Bismillahirrahmanirrahim');u.lang='id-ID';u.rate=.85;speechSynthesis.speak(u);}catch(e){}$('splash').style.display='none';}
+function masuk(){try{var a=new Audio('audio/bismillah.mp3');a.play().catch(function(){});}catch(e){}$('splash').style.display='none';}
 function updateUI(){var b=document.body;b.classList.toggle('owner-on',S.owner);b.classList.toggle('preview-on',S.preview&&S.owner);buildNav();renderAll();}
 function buildNav(){var asOwner=S.owner&&!S.preview;
   var it=asOwner?[['dash','🏠','Home'],['katalog','🛒','Katalog'],['order','📥','Order'],['quote','💰','Quotation'],['req','📝','Request']]
@@ -398,9 +398,9 @@ function goBack(){if(S.hist.length>1){S.hist.pop();showTab(S.hist[S.hist.length-
 var THEMES=[['izuha','💜','IZUHA','#7C3AED','#059669'],['ocean','🌊','OCEAN','#0284C7','#06B6D4'],['emerald','🌿','EMERALD','#059669','#14B8A6'],['sunset','🌅','SUNSET','#F97316','#DB2777'],['pink','🌸','PINK','#EC4899','#8B5CF6'],['aurora','🔮','AURORA','#0D9488','#A855F7'],['gold','🌟','GOLD','#EAB308','#F97316'],['midnight','🌙','MIDNIGHT','#1E1B4B','#0EA5E9']];
 function renderThemes(){var h=THEMES.map(function(x){return '<button data-t="'+x[0]+'" class="'+(x[0]===S.tema?'on':'')+'" style="background:linear-gradient(90deg,'+x[3]+','+x[4]+')">'+x[1]+' '+x[2]+'</button>';}).join('');
   document.querySelectorAll('.themes').forEach(function(el){el.innerHTML=h;});}
-function setTema(t){if(!THEMES.some(function(x){return x[0]===t;}))t='izuha';S.tema=t;document.body.className=document.body.className.replace(/\bt-\w+/g,'').trim();document.body.classList.add('t-'+t);
+function setTema(t){if(!THEMES.some(function(x){return x[0]===t;}))t='ocean';S.tema=t;document.body.className=document.body.className.replace(/\bt-\w+/g,'').trim();document.body.classList.add('t-'+t);
   var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',THEMES.filter(function(x){return x[0]===t;})[0][3]);
-  renderThemes();try{localStorage.setItem('izuha_tema',t);}catch(e){}}
+  renderThemes();try{localStorage.setItem('izuha_tema2',t);}catch(e){}}
 function bukaTema(){modal('<h3>🎨 Ganti Tema</h3><p class="note">Pilih warna aplikasi sesukamu. Pilihan tersimpan di HP ini.</p><div class="themes big" style="margin-top:10px"></div><button class="btn full" onclick="tutup()">Selesai</button>');renderThemes();}
 function cari(v){S.q=(v||'').toLowerCase().trim();if($('qHome')&&document.activeElement!==$('qHome'))$('qHome').value=v;if($('qKat')&&document.activeElement!==$('qKat'))$('qKat').value=v;
   clearTimeout(timer);timer=setTimeout(function(){renderKatalog();renderHasilHome();},200);}
@@ -592,7 +592,7 @@ $('lPass').addEventListener('keydown',function(e){if(e.key==='Enter')login();});
 $('aiIn').addEventListener('keydown',function(e){if(e.key==='Enter')kirimAI();});
 $('modal').addEventListener('click',function(e){if(e.target===this)tutup();});
 
-try{var tm='izuha';try{tm=localStorage.getItem('izuha_tema')||'izuha';}catch(e){}setTema(tm);drawStars();initFirebase();updateUI();showTab('home');tambahChat('SYSTEM','Selamat datang di IZUHA V4.0. Pilih AI lalu beri perintah.');}
+try{var tm='ocean';try{tm=localStorage.getItem('izuha_tema2')||'ocean';}catch(e){}setTema(tm);drawStars();initFirebase();updateUI();showTab('home');tambahChat('SYSTEM','Selamat datang di IZUHA V4.0. Pilih AI lalu beri perintah.');}
 catch(e){var bx=$('err');bx.style.display='block';bx.textContent='ERROR saat memulai: '+e.message;}
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
