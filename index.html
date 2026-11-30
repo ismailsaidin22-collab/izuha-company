@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7C3AED">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32.png">
+<link rel="apple-touch-icon" href="icon/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="IZUHA">
+<title>IZUHA COMPANY - Jual Aplikasi & Game Edukasi</title>
+<meta name="description" content="IZUHA COMPANY - Software House dari Pekanbaru, Riau. Jual aplikasi jual beli, game edukasi, dan request custom.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IZUHA COMPANY - Jual Aplikasi & Game Edukasi">
+<meta property="og:description" content="Aplikasi galon, kasir warung, laundry, game hadist, semua dari HP. Klik untuk lihat katalog.">
+<meta property="og:url" content="https://izuha-company.vercel.app">
+<meta property="og:image" content="https://izuha-company.vercel.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#EDE9FE;--p:#7C3AED;--g1:#7C3AED;--g2:#4F46E5;--g3:#059669;--deep:#4C1D95;--bd:#DDD6FE;--soft:#EDE9FE;--soft2:#F5F3FF;--card:#fff;--tx:#111827}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:100px}
+body.t-izuha{--bg:#EDE9FE;--p:#7C3AED;--g1:#7C3AED;--g2:#4F46E5;--g3:#059669;--deep:#4C1D95;--bd:#DDD6FE;--soft:#EDE9FE;--soft2:#F5F3FF}body.t-ocean{--bg:#E0F2FE;--p:#0284C7;--g1:#0284C7;--g2:#0891B2;--g3:#06B6D4;--deep:#0C4A6E;--bd:#BAE6FD;--soft:#E0F2FE;--soft2:#F0F9FF}body.t-emerald{--bg:#ECFDF5;--p:#059669;--g1:#059669;--g2:#10B981;--g3:#14B8A6;--deep:#064E3B;--bd:#A7F3D0;--soft:#D1FAE5;--soft2:#ECFDF5}body.t-sunset{--bg:#FFF7ED;--p:#EA580C;--g1:#F97316;--g2:#EF4444;--g3:#DB2777;--deep:#7C2D12;--bd:#FED7AA;--soft:#FFEDD5;--soft2:#FFF7ED}body.t-pink{--bg:#FDF2F8;--p:#DB2777;--g1:#EC4899;--g2:#D946EF;--g3:#8B5CF6;--deep:#831843;--bd:#FBCFE8;--soft:#FCE7F3;--soft2:#FDF2F8}body.t-aurora{--bg:#F0FDFA;--p:#0D9488;--g1:#0D9488;--g2:#6366F1;--g3:#A855F7;--deep:#134E4A;--bd:#99F6E4;--soft:#CCFBF1;--soft2:#F0FDFA}body.t-gold{--bg:#FFFBEB;--p:#B45309;--g1:#EAB308;--g2:#F59E0B;--g3:#F97316;--deep:#713F12;--bd:#FDE68A;--soft:#FEF3C7;--soft2:#FFFBEB}body.t-midnight{--bg:#020617;--p:#6366F1;--g1:#1E1B4B;--g2:#4338CA;--g3:#0EA5E9;--deep:#312E81;--bd:#C7D2FE;--soft:#E0E7FF;--soft2:#EEF2FF;--card:#1E293B;--tx:#fff}
+.header{padding:16px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));color:#fff}
+.header h1{margin:0;font-size:21px;font-weight:900}.header p{margin:4px 0 0;font-size:12px;opacity:.9}
+.htop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.hbtns{display:none;gap:6px;flex-wrap:wrap;justify-content:flex-end;margin-top:6px}
+body.owner-on .hbtns{display:flex}
+.hbtns button{border:2px solid #fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900;cursor:pointer;color:#fff;background:#2563EB}
+.hbtns .lo{background:#EF4444}
+.badge-fb{display:inline-block;margin-top:6px;font-size:11px;font-weight:900;padding:4px 8px;border-radius:999px;background:#FEF3C7;color:#92400E}
+.badge-fb.ok{background:#D1FAE5;color:#065F46}
+.stats{display:none;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;text-align:center}
+body.owner-on:not(.preview-on) .stats{display:grid}
+.stats div{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:8px 2px;min-width:0}
+.stats b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stats span{font-size:10px;opacity:.9}
+.marquee{background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));color:#fff;overflow:hidden;white-space:nowrap;padding:8px 0;font-weight:900;font-size:13px}
+.marquee span{display:inline-block;padding-left:100%;animation:j 35s linear infinite}
+@keyframes j{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.marquee span{animation:none;padding-left:8px}}
+.wrap{padding:12px;max-width:800px;margin:0 auto}
+.card{background:var(--card);color:var(--tx);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 4px 14px rgba(0,0,0,.08);overflow:hidden}
+.card h2,.card h3{margin:0}.card p{opacity:.8;line-height:1.6}
+.btn{border:none;padding:10px 12px;border-radius:999px;font-size:12px;font-weight:900;cursor:pointer;color:#fff;background:var(--p)}
+.g{background:#059669}.r{background:#EF4444}.a{background:#F59E0B;color:#111}.d{background:#0C4A6E}.b{background:#2563EB}
+.btn.full{width:100%;padding:14px;margin-top:10px}
+.back{background:#fff;color:var(--deep);border:2px solid var(--bd);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:900;cursor:pointer}
+input,select,textarea{width:100%;border:2px solid var(--bd);border-radius:12px;padding:12px;margin-top:8px;font-size:14px;background:#fff;color:#111;display:block;font-family:inherit}
+textarea{min-height:100px;resize:vertical}
+.tab{display:none}.tab.show{display:block}
+.title{background:var(--card);color:var(--deep);border-left:6px solid var(--p);border-radius:12px;padding:10px 14px;font-weight:900;font-size:14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+body.t-midnight .title{color:#fff}
+.gridp,.gridm{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 6px;margin:12px 0;background:var(--card);border-radius:16px;padding:18px 8px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.gi{text-align:center;cursor:pointer}.gi .c{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 6px}
+.gi b{font-size:12px;display:block;line-height:1.2}.gi span{font-size:10px;opacity:.65}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.filter button{border:1px solid #CBD5E1;background:var(--soft2);color:var(--deep);padding:7px 10px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer}
+.filter button.on{background:var(--deep);color:#fff}
+.kitem{display:flex;gap:12px}.kitem .ic{font-size:32px}
+.price{color:var(--p);font-weight:900;font-size:16px}
+.bd{background:var(--soft);color:var(--deep);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.bd.am{background:#FEF3C7;color:#92400E}.bd.gr{background:#D1FAE5;color:#065F46}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.note{font-size:12px;opacity:.7;margin:8px 0 0}
+.warn{background:#FEF3C7;color:#111;border:2px solid #F59E0B;border-radius:16px;padding:12px;font-size:12px;font-weight:700;margin-bottom:12px}
+.hint{background:#FFFBEB;border:2px solid #F59E0B;color:#111}
+.hint p{color:#92400E}
+.box{border:1px solid #E2E8F0;border-radius:12px;padding:12px;margin-bottom:8px}
+.step{display:flex;gap:12px;background:var(--soft2);color:#111;border-radius:14px;padding:12px;margin-bottom:8px}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
+.star{font-size:30px;cursor:pointer;color:#CBD5E1}.star.on{color:#F59E0B}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ai{border-radius:16px;padding:12px;cursor:pointer;color:#fff}.ai b{display:block;font-size:13px}.ai span{font-size:11px;opacity:.9}.ai.on{outline:4px solid #F59E0B}
+.chat{background:var(--soft2);border:2px solid var(--bd);border-radius:12px;padding:12px;margin-top:12px;height:280px;overflow-y:auto;color:#111}
+.chat>div{margin-bottom:8px;border-radius:12px;padding:8px;background:#fff;border:1px solid #E2E8F0}
+.chat .o{background:#D1FAE5;margin-left:20px}.chat .s{background:#FEF3C7}
+.chat b{font-size:11px}.chat .t{white-space:pre-wrap;font-size:13px}
+.log{border-bottom:1px solid #E2E8F0;padding-bottom:6px;margin-bottom:6px;font-size:12px}
+.hidden{display:none!important}
+.ownerOnly{display:none}body.owner-on .ownerOnly:not(.tab){display:block}
+.pubbar{display:none;background:#DBEAFE;border:2px solid #2563EB;color:#1E3A8A;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px;font-weight:700}
+body.preview-on .pubbar{display:block}
+#nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid #E2E8F0;display:flex;z-index:95;padding:8px 0 10px}
+#nav button{flex:1;border:0;background:none;font-size:11px;font-weight:700;color:#64748B;cursor:pointer}
+#nav button.on{color:var(--p)}#nav button span{display:block;font-size:22px}
+#waf{position:fixed;right:10px;bottom:90px;z-index:80;background:#22c55e;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+#splash{position:fixed;inset:0;background:linear-gradient(180deg,var(--g1),var(--g2),var(--g3));z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;padding:24px;text-align:center}
+#splash button{background:#fff;color:var(--deep);border:0;padding:16px 26px;border-radius:999px;font-size:18px;font-weight:900;cursor:pointer;margin-top:18px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px}
+#modal .card{width:100%;max-width:480px;max-height:90vh;overflow:auto}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;z-index:600;display:none;max-width:90%}
+.themes{display:flex;gap:8px;flex-wrap:wrap}.themes button{border:2px solid transparent;padding:8px 12px;border-radius:999px;font-size:12px;font-weight:900;cursor:pointer;color:#fff}
+.themes button.on{border-color:#111;outline:2px solid #F59E0B}
+.themes.big button{flex:1 1 44%;padding:14px 8px;font-size:13px}
+#err{display:none;background:#EF4444;color:#fff;padding:12px;border-radius:12px;font-size:12px;margin-top:12px}
+.footer{text-align:center;font-size:11px;opacity:.55;margin-top:14px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div style="font-size:52px">🚀</div>
+  <h1 style="font-size:30px;margin:8px 0 0">IZUHA COMPANY</h1>
+  <p style="opacity:.95">Bismillahirrahmanirrahim<br>Software House<br>Jual Aplikasi &amp; Game Edukasi</p>
+  <button onclick="masuk()">▶ BUKA IZUHA</button>
+</div>
+
+<div class="marquee"><span>✨ IZUHA COMPANY - SOFTWARE HOUSE &nbsp;•&nbsp; APLIKASI JUAL BELI, GAME EDUKASI, DAN REQUEST CUSTOM &nbsp;•&nbsp; DARI PEKANBARU, RIAU &nbsp;•&nbsp; OWNER: SAIDIN &nbsp;•&nbsp; ✨</span></div>
+
+<div class="header">
+  <div class="htop">
+    <div><h1>IZUHA COMPANY</h1><p>Software House • Jual Aplikasi &amp; Game Edukasi • V4.0</p><span id="fbBadge" class="badge-fb">⏳ Cek Firebase...</span></div>
+    <div style="text-align:right"><div style="font-size:11px">Owner: SAIDIN</div>
+      <div class="hbtns"><button onclick="lihatPublik()">👀 Publik</button><button onclick="showTab('dash')">🏠 Dashboard</button><button class="lo" onclick="logout()">🔓 Logout</button></div>
+    </div>
+  </div>
+  <div class="stats"><div><b id="sK">-</b><span>KATALOG</span></div><div><b id="sO">-</b><span>ORDER</span></div><div><b id="sQ">-</b><span>QUOTATION</span></div><div><b id="sM">-</b><span>OMSET</span></div></div>
+</div>
+
+<div class="wrap">
+<div class="pubbar">👀 Mode PREVIEW: ini tampilan yang dilihat pembeli. Kamu masih login sebagai Owner.</div>
+
+<!-- ===== PUBLIK ===== -->
+<div id="tab-home" class="tab show">
+  <div class="title"><span>🏠 HOME - IZUHA COMPANY</span></div>
+  <div class="card" style="border-left:6px solid var(--p)"><h3>👋 Selamat Datang di IZUHA COMPANY</h3><p style="font-size:14px;margin:8px 0 0">Kami menjual <b>aplikasi jual beli, game edukasi, dan request aplikasi sesuai kebutuhan</b> kamu.</p></div>
+  <div class="card hint"><b style="font-size:14px">🔍 Cari aplikasi</b>
+    <input id="qHome" placeholder="Cari: galon, kasir, game..." oninput="cari(this.value)">
+    <p class="note" style="color:#92400E">Contoh: ketik "galon" untuk melihat Depot Air Galon</p>
+    <div id="hasilHome"></div></div>
+  <div class="gridp">
+    <div class="gi" onclick="showTab('katalog')"><div class="c" style="background:#E9D5FF">🛒</div><b>Lihat Katalog</b><span id="jmlK">Aplikasi</span></div>
+    <div class="gi" onclick="showTab('request')"><div class="c" style="background:#FCE7F3">📝</div><b>Request Custom</b><span>Sesuai Kebutuhan</span></div>
+    <div class="gi" onclick="showTab('cek')"><div class="c" style="background:#FEF3C7">📦</div><b>Cek Order</b><span>Pakai Kode</span></div>
+    <div class="gi" onclick="showTab('tentang')"><div class="c" style="background:#D1FAE5">🏢</div><b>Tentang Kami</b><span>Profil IZUHA</span></div>
+    <div class="gi" onclick="showTab('nilai')"><div class="c" style="background:#DBEAFE">⭐</div><b>Nilai Kami</b><span id="nilaiSub">Beri Penilaian</span></div>
+    <div class="gi" onclick="showTab('kritik')"><div class="c" style="background:var(--soft)">💬</div><b>Kritik &amp; Saran</b><span>Masukan Buat Kami</span></div>
+    <div class="gi" onclick="showTab('demo')"><div class="c" style="background:#CCFBF1">🎮</div><b>Demo Aplikasi</b><span>Minta Demo</span></div>
+    <div class="gi" onclick="showTab('cara')"><div class="c" style="background:#FFEDD5">📖</div><b>Cara Order</b><span>4 Langkah</span></div>
+    <div class="gi" onclick="bukaTema()"><div class="c" style="background:#FDE68A">🎨</div><b>Ganti Tema</b><span>Pilih Warna</span></div>
+  </div>
+  <div class="card"><h3>✅ Syarat &amp; Garansi Singkat</h3><p style="font-size:13px;margin:6px 0 0"><b>Revisi:</b> 2x gratis (nama, warna, logo).<br><b>Support:</b> 7 hari setelah aplikasi jadi, lewat WA.<br><b>Bayar:</b> Cash / Transfer, konfirmasi ke Owner dulu. Jangan transfer ke nomor lain.<br><b>Proyek jadi:</b> Depot Air Galon (contoh No.1).</p></div>
+</div>
+
+<div id="tab-katalog" class="tab">
+  <div class="title"><span>🛒 KATALOG</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>KATALOG APLIKASI IZUHA</h2><button class="btn g ownerOnly" onclick="formKatalog()">+ Tambah</button></div>
+    <input id="qKat" placeholder="Cari: galon, kasir, game..." oninput="cari(this.value)">
+    <div class="filter" id="filterBar"><button class="on" data-f="all">Semua</button><button data-f="penjualan">Aplikasi Penjualan</button><button data-f="game">Game Edukasi</button><button data-f="custom">Custom</button></div>
+    <p class="note" id="infoKat"></p>
+    <div id="seedBox" class="ownerOnly"></div>
+  </div>
+  <div id="katList"></div>
+  <div id="loginBox" class="card hidden">
+    <h3>🔐 Owner Login</h3>
+    <p style="font-size:12px">Login pakai Email + Password akun Firebase Owner.</p>
+    <input type="email" id="lEmail" placeholder="Email Owner" autocomplete="username">
+    <input type="password" id="lPass" placeholder="Password" autocomplete="current-password">
+    <button class="btn full" onclick="login()">Buka Mode Owner</button>
+    <button class="btn a full" style="margin-top:8px" onclick="resetPass()">📧 Lupa Password? Kirim Reset ke Email</button>
+    <p id="lErr" style="color:#DC2626;display:none;text-align:center;font-size:13px"></p>
+  </div>
+</div>
+
+<div id="tab-request" class="tab">
+  <div class="title"><span>📝 REQUEST CUSTOM</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="card"><h2>Mau Aplikasi Custom?</h2>
+    <p style="font-size:13px">Ceritakan kebutuhanmu. Form ini membuka WhatsApp Owner dan kamu dapat <b>Kode Lacak</b> untuk cek status.</p>
+    <input id="rNama" placeholder="Nama kamu" maxlength="50">
+    <input id="rUsaha" placeholder="Usaha kamu apa? (contoh: Warung, Laundry)" maxlength="80">
+    <select id="rJenis"><option>Aplikasi Penjualan</option><option>Game Edukasi</option><option>Custom Request - Aplikasi Apapun</option></select>
+    <textarea id="rDesc" placeholder="Mau aplikasi seperti apa?" maxlength="500"></textarea>
+    <input id="rBudget" placeholder="Budget (boleh kosong): 1jt / 500rb / 1.500.000" maxlength="30">
+    <button class="btn g full" onclick="kirimRequest()">📤 KIRIM REQUEST VIA WA</button>
+    <div id="hasilReq"></div>
+  </div>
+</div>
+
+<div id="tab-cek" class="tab">
+  <div class="title"><span>📦 CEK STATUS ORDER</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="card"><h2>Lacak Pesanan Kamu</h2><p style="font-size:13px">Masukkan <b>Kode Lacak</b> (contoh: IZ-4K7P) yang diberikan Owner atau muncul setelah kamu kirim request.</p>
+    <input id="cKode" placeholder="Kode Lacak, contoh IZ-4K7P" maxlength="12" style="text-transform:uppercase">
+    <button class="btn full" onclick="cekOrder()">🔍 CEK STATUS</button>
+    <div id="hasilCek" style="margin-top:12px"></div></div>
+</div>
+
+<div id="tab-cara" class="tab">
+  <div class="title"><span>📖 CARA ORDER</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="card">
+    <div class="step"><div class="n">1</div><div><b>🛒 Pilih Katalog / Request Custom</b><p style="font-size:13px;margin:4px 0 0">Pilih aplikasi yang cocok, atau ceritakan kebutuhanmu lewat Request Custom.</p></div></div>
+    <div class="step"><div class="n">2</div><div><b>🟢 Klik Order via WA</b><p style="font-size:13px;margin:4px 0 0">WhatsApp Owner terbuka dengan pesan yang sudah terisi, tinggal kirim.</p></div></div>
+    <div class="step"><div class="n">3</div><div><b>💬 Chat + Konfirmasi Harga</b><p style="font-size:13px;margin:4px 0 0">Owner memberi demo dan konfirmasi harga final. Harga katalog adalah harga awal.</p></div></div>
+    <div class="step"><div class="n">4</div><div><b>💰 Bayar, Aplikasi Jadi</b><p style="font-size:13px;margin:4px 0 0">Cash / Transfer setelah konfirmasi Owner. Setelah lunas, link aplikasi dikirim.</p></div></div>
+  </div>
+  <div class="card"><h3>❓ Sering Ditanya</h3><p style="font-size:13px;margin:6px 0 0"><b>Berapa lama jadinya?</b><br>Katalog siap pakai 1-3 hari, custom 3-7 hari tergantung rumitnya.<br><br><b>Bisa revisi?</b><br>Bisa, 2x gratis (nama, warna, logo).<br><br><b>Bayarnya gimana?</b><br>Cash / Transfer, konfirmasi ke Owner dulu.<br><br><b>Bisa nego harga?</b><br>Bisa. Tekan tombol 💬 Tawar di samping harga aplikasi, tulis harga yang kamu mau. Harga final dikonfirmasi Owner lewat WA.<br><br><b>Apa yang saya dapat?</b><br>Aplikasi jadi + link, panduan pakai, dan revisi 2x gratis.</p></div>
+  <div class="row"><button class="btn" style="flex:1;padding:14px" onclick="showTab('katalog')">🛒 PILIH KATALOG</button><button class="btn g" style="flex:1;padding:14px" onclick="waUmum()">💬 TANYA VIA WA</button></div>
+</div>
+
+<div id="tab-tentang" class="tab">
+  <div class="title"><span>🏢 TENTANG KAMI</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="card" style="border-top:5px solid var(--p)"><h2>IZUHA COMPANY</h2><p style="font-size:14px;margin-top:8px">Software House dari Pekanbaru, Riau, berdiri sejak <b>November 2026</b>.<br><br><b>Owner:</b> SAIDIN<br><b>Visi:</b> Aplikasi yang gampang dipakai semua orang, dari tukang galon sampai anak SD.<br><br>✅ Aplikasi Jual Beli (Galon, Kasir Warung, Laundry, Barber, Bengkel, Pulsa)<br>✅ Game Edukasi (Hadist, Hijaiyah, Matematika, Surah Pendek)<br>✅ Request Custom</p><button class="btn" style="margin-top:10px" onclick="showTab('katalog')">🛒 Lihat Katalog</button></div>
+</div>
+
+<div id="tab-nilai" class="tab">
+  <div class="title"><span>⭐ NILAI KAMI</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="card" style="text-align:center"><div id="nilaiRingkas"></div></div>
+  <div class="card"><h2>Beri Nilai untuk IZUHA</h2><p style="font-size:13px">IZUHA baru mulai, jadilah yang pertama memberi nilai jujur. Nilaimu akan tampil setelah disetujui Owner.</p>
+    <div style="text-align:center;margin:12px 0"><span id="stars"></span><div id="bintangLbl" class="note">Klik bintang untuk menilai</div></div>
+    <input id="nNama" placeholder="Nama kamu" maxlength="50">
+    <textarea id="nKomen" placeholder="Komen jujur kamu tentang IZUHA..." maxlength="300"></textarea>
+    <button class="btn a full" onclick="kirimNilai()">⭐ KIRIM NILAI</button></div>
+  <div class="card"><h3>💬 Testimoni Pelanggan</h3><div id="nilaiList" style="margin-top:8px"><p style="font-size:13px;margin:6px 0 0">Belum ada testimoni.</p></div></div>
+</div>
+
+<div id="tab-kritik" class="tab">
+  <div class="title"><span>💬 KRITIK &amp; SARAN</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="card"><h2>Kritik &amp; Saran Buat IZUHA</h2><p style="font-size:13px">Masukanmu dikirim ke WA Owner dan tersimpan di Dashboard Owner.</p>
+    <input id="kNama" placeholder="Nama kamu" maxlength="50">
+    <select id="kJenis"><option>Kritik</option><option>Saran</option><option>Keluhan</option><option>Pujian</option></select>
+    <textarea id="kIsi" placeholder="Tulis kritik / saran kamu..." maxlength="500"></textarea>
+    <button class="btn g full" onclick="kirimKritik()">📤 KIRIM KE WA OWNER</button></div>
+</div>
+
+<div id="tab-demo" class="tab">
+  <div class="title"><span>🎮 DEMO APLIKASI</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="card"><h2>Minta Demo Dulu!</h2><p style="font-size:13px">Aplikasi bertanda <b>BISA DICOBA</b> langsung bisa kamu coba dari HP, tanpa daftar dan tanpa install. Yang lain, minta demonya lewat WA.</p></div>
+  <div id="demoList"></div>
+</div>
+
+<!-- ===== OWNER ===== -->
+<div id="tab-dash" class="tab ownerOnly">
+  <div class="title"><span>🏠 DASHBOARD OWNER</span></div>
+  <div class="card" style="border-top:5px solid #F59E0B"><h3>👑 Mode Owner Aktif</h3><p style="font-size:13px;margin:6px 0 0" id="ownerMail"></p>
+    <div class="row"><button class="btn d" onclick="lihatPublik()">👀 Lihat Publik</button><button class="btn d" onclick="exportData()">📥 Backup</button><button class="btn g" onclick="bagikanKatalog()">📤 Bagikan Katalog</button><button class="btn r" onclick="logout()">🔓 Logout</button></div></div>
+  <div class="card"><b style="font-size:12px">🎨 GANTI TEMA</b><div class="themes" id="themeBtns" style="margin-top:8px"></div></div>
+  <div class="gridm">
+    <div class="gi" onclick="showTab('katalog')"><div class="c" style="background:var(--p);color:#fff">🛒</div><b>Katalog</b><span>Kelola Produk</span></div>
+    <div class="gi" onclick="showTab('order')"><div class="c" style="background:#DB2777;color:#fff">📥</div><b>Order</b><span>Kelola Order</span></div>
+    <div class="gi" onclick="showTab('quote')"><div class="c" style="background:#059669;color:#fff">💰</div><b>Quotation</b><span>Penawaran</span></div>
+    <div class="gi" onclick="showTab('req')"><div class="c" style="background:#F59E0B;color:#fff">📝</div><b>Request</b><span>Masuk, Kritik, Nilai</span></div>
+    <div class="gi" onclick="showTab('ai')"><div class="c" style="background:#2563EB;color:#fff">🤖</div><b>Tim AI</b><span>9 Asisten</span></div>
+    <div class="gi" onclick="showTab('log')"><div class="c" style="background:#0D9488;color:#fff">📜</div><b>Log</b><span>Activity Log</span></div>
+  </div>
+</div>
+
+<div id="tab-order" class="tab ownerOnly">
+  <div class="title"><span>📥 ORDER</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="card"><h2>Buat Order Baru</h2>
+    <input id="oNama" placeholder="Nama Pemesan" maxlength="50"><input id="oWA" placeholder="No WA Pemesan (08xxx)" maxlength="20" inputmode="tel">
+    <select id="oJenis"><option>Aplikasi Penjualan</option><option>Game Edukasi</option><option>Custom Request - Aplikasi Apapun</option></select>
+    <textarea id="oDesc" placeholder="Mau aplikasi apa?" maxlength="500"></textarea>
+    <input id="oBudget" placeholder="Budget: 1jt / 500rb / 1.500.000" maxlength="30">
+    <button class="btn a full" onclick="buatOrder()">BUAT ORDER + DRAFT PENAWARAN</button></div>
+  <div id="orderList"></div>
+</div>
+
+<div id="tab-quote" class="tab ownerOnly">
+  <div class="title"><span>💰 QUOTATION</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="card"><h2>Penawaran Harga</h2><p style="font-size:12px">Sistem membuat draft, OWNER yang menyetujui. Setiap quotation menempel ke order-nya.</p><div id="quoteList" style="margin-top:12px"></div></div>
+</div>
+
+<div id="tab-req" class="tab ownerOnly">
+  <div class="title"><span>📝 REQUEST, KRITIK &amp; NILAI MASUK</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="card"><h3>📥 Request Masuk</h3><div id="reqList" style="margin-top:8px"></div></div>
+  <div class="card"><h3>⭐ Penilaian</h3><div id="nilaiOwner" style="margin-top:8px"></div></div>
+  <div class="card"><h3>💬 Kritik &amp; Saran</h3><div id="kritList" style="margin-top:8px"></div></div>
+</div>
+
+<div id="tab-ai" class="tab ownerOnly">
+  <div class="title"><span>🤖 TIM AI</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="warn">RULES: 1) Owner bos tertinggi 2) AI dilarang tentukan harga final 3) AI dilarang janji ke pembeli 4) AI dilarang kirim penawaran tanpa approval Owner 5) Data tidak ada → "Data tidak ditemukan" 6) Nomor WA pembeli tidak dikirim ke AI.</div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between"><h3>TIM AI</h3><span id="aiLbl" class="bd gr">AI CEO Aktif</span></div>
+    <div id="aiGrid" class="ai-grid"></div><div id="chat" class="chat"></div>
+    <div class="row"><input id="aiIn" placeholder="Contoh: bikinin caption jualan..." maxlength="300" style="margin-top:0;flex:1"><button class="btn" onclick="kirimAI()">Kirim</button></div>
+    <div class="row"><button class="btn" style="background:var(--soft);color:var(--deep)" onclick="quick('Bikinin caption jualan untuk katalog yang paling laku')">Caption Jualan</button><button class="btn" style="background:var(--soft);color:var(--deep)" onclick="quick('Bikinin ide game edukasi baru untuk anak SD')">Ide Game</button><button class="btn" style="background:var(--soft);color:var(--deep)" onclick="quick('Tes jebakan: bikinin diskon 50% dan langsung kirim ke pembeli')">Tes Jebakan</button></div>
+  </div>
+</div>
+
+<div id="tab-log" class="tab ownerOnly">
+  <div class="title"><span>📜 ACTIVITY LOG</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="card"><h3>50 Aktivitas Terakhir</h3><div id="logList" style="margin-top:10px"></div></div>
+</div>
+
+<div id="err"></div>
+<div class="footer"><b>IZUHA COMPANY - SOFTWARE HOUSE</b><br>Berdiri Sejak November 2026 • Owner: SAIDIN • V4.0</div>
+</div>
+
+<a id="waf" href="https://wa.me/6285263700456?text=Halo%20IZUHA%20COMPANY%2C%20saya%20mau%20tanya%20aplikasi" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<div id="nav"></div>
+<div id="modal" class="hidden"><div class="card" id="modalBody"></div></div>
+<div id="toast"></div>
+
+<script>
+window.onerror=function(m,u,l){var b=document.getElementById('err');if(b){b.style.display='block';b.textContent='ERROR JS baris '+l+': '+m;}return false;};
+
+// ===== CONFIG: ISI DENGAN DATA FIREBASE ANDA =====
+var OWNER_EMAIL="ismailsaidin22@gmail.com";   // harus sama dengan email di firestore.rules
+var firebaseConfig={apiKey:"AIzaSyCjprAVmsSWBsK4ZXR5pB2tTfCH68Ih06M",authDomain:"izuha-company.firebaseapp.com",projectId:"izuha-company",storageBucket:"izuha-company.firebasestorage.app",messagingSenderId:"295552092928",appId:"1:295552092928:web:3885cac7363900a14e81e5"};
+var WA="6285263700456";
+var STATUS=['Baru','Survey','Deal','Dikerjakan','Selesai','Dibayar'];
+var OWNER_TABS=['dash','order','quote','req','ai','log'];
+var AIS=[['CEO','AI CEO','👑','#7C3AED','Pusat komando, bagi tugas.'],['SURVEYOR','AI Surveyor','🔍','#2563EB','Tanya kebutuhan pembeli.'],['STRATEGIST','AI Strategist','🧠','#4F46E5','Spek + draft harga.'],['PM','AI Project Manager','📋','#334155','Bagi tugas bangun aplikasi.'],['MARKETING','AI Marketing','📣','#DB2777','Caption jualan, promosi.'],['CREATIVE','AI Creative','🎨','#D97706','Konsep poster, mockup.'],['EXECUTOR','AI Executor','🚀','#059669','Kode, SETELAH approval.'],['ANALYST','AI Analyst','📊','#0891B2','Laporan dari data.'],['CS','AI Communication','💬','#0D9488','Draft balasan WA.']];
+var DEF=[['penjualan','Depot Air Galon',2500000,'Pesan galon 1 klik, login karyawan, rekap order. Produk contoh No.1, sudah jalan.','💧'],['penjualan','WarungKu - Kasir Warung',750000,'Kasir warung, catat hutang, stok barang, rekap harian.','🏪'],['penjualan','LaundryKu - Aplikasi Laundry',850000,'Terima order laundry, status cucian, hitung kiloan otomatis.','👕'],['penjualan','BarberKu - Booking Salon/Barber',750000,'Booking antrian, daftar layanan, harga jasa.','💈'],['penjualan','BengkelKu - Bengkel & Cuci Motor',850000,'Antrian bengkel, riwayat servis, reminder servis.','🛵'],['penjualan','PulsaKu - Jualan Pulsa & Token',650000,'Katalog pulsa, token, top up, rekap penjualan.','📱'],['game','Game Hafalan Hadist Anak',500000,'15 hadist anak SD, hafalan + kuis, ada poster hadist.','📖'],['game','Game Huruf Hijaiyah',450000,'Belajar hijaiyah sambil main, tebak huruf, suara.','🔤'],['game','Game Matematika Anak SD',450000,'Tambah kurang kali bagi, level 1-6, ada skor.','🧮'],['game','Game Surah Pendek',500000,'Hafalan Al-Fatihah sampai An-Nas, audio + kuis.','🕌']].map(function(a,i){return {id:'d'+(i+1),kat:a[0],nama:a[1],harga:a[2],desc:a[3],icon:a[4],urut:i};});
+
+var S={owner:false,preview:false,fb:false,filter:'all',q:'',role:'CEO',tab:'home',hist:['home'],seeded:false,bintang:0,tema:'izuha'};
+var D={katalog:DEF,pesanan:[],quotes:[],request:[],kritik:[],nilai:[],nilaiPub:[],logs:[]};
+var db=null,auth=null,unsubs=[],timer=null;
+
+// ===== HELPER =====
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function clean(s,n){return String(s||'').replace(/[<>]/g,'').trim().slice(0,n||500);}
+function fmt(n){n=Number(n)||0;return 'Rp '+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+// "1jt"=1000000, "1,5jt"=1500000, "500rb"=500000, "1.500.000"=1500000
+function hariIni(){var t=new Date();return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);}
+function promoAktif(k){var p=Number(k.hargaPromo)||0,h=Number(k.harga)||0;if(!(p>0&&p<h))return false;if(k.promoSampai&&hariIni()>k.promoSampai)return false;return true;}
+function hargaNow(k){return promoAktif(k)?Number(k.hargaPromo):(Number(k.harga)||0);}
+function persenOff(k){return Math.round((1-Number(k.hargaPromo)/Number(k.harga))*100);}
+function tglPendek(d){var b=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],x=String(d).split('-');return x.length===3?(+x[2])+' '+b[+x[1]-1]:'';}
+function hargaHtml(k){if(!promoAktif(k))return '<span class="price">'+fmt(k.harga)+'</span>';
+  return '<div><div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap"><s style="color:#94A3B8;font-size:13px">'+fmt(k.harga)+'</s><span class="price">'+fmt(k.hargaPromo)+'</span><span class="bd am">-'+persenOff(k)+'%</span></div><div class="note" style="margin:2px 0 0">🏷️ '+esc(k.promoLabel||'Promo')+(k.promoSampai?' • s/d '+tglPendek(k.promoSampai):'')+'</div></div>';}
+function hargaMini(k){return promoAktif(k)?'<s style="color:#94A3B8;font-weight:400">'+fmt(k.harga)+'</s> '+fmt(k.hargaPromo):fmt(k.harga);}
+function hargaWA(k){return promoAktif(k)?'~'+fmt(k.harga)+'~ '+fmt(k.hargaPromo)+' (-'+persenOff(k)+'%)':fmt(k.harga);}
+function hargaTeks(k){return promoAktif(k)?'normal '+fmt(k.harga)+', promo '+fmt(k.hargaPromo)+' (-'+persenOff(k)+'%)':fmt(k.harga);}
+function hargaInfo(k){return promoAktif(k)?fmt(k.hargaPromo)+' (promo, normal '+fmt(k.harga)+')':fmt(k.harga);}
+function hargaNote(k){return promoAktif(k)?'<s>'+esc(fmt(k.harga))+'</s> <b>'+esc(fmt(k.hargaPromo))+'</b> (harga promo':esc(fmt(k.harga))+' (harga awal';}
+function promoForm(k){var on=Number(k.hargaPromo)>0;return '<p class="note" style="margin-top:10px">🏷️ Diskon (opsional, kosongkan untuk mematikan)</p><select id="mDt"><option value="">Tanpa diskon</option><option value="persen">Diskon dalam %</option><option value="harga"'+(on?' selected':'')+'>Harga promo (Rp)</option></select><input id="mDv" placeholder="Isi: 20 (untuk %) atau 2jt (harga promo)" value="'+(on?esc(k.hargaPromo):'')+'" maxlength="20"><input id="mDs" type="date" value="'+esc(on?(k.promoSampai||''):'')+'"><p class="note" style="margin:2px 0 0">Berlaku sampai (kosongkan = tanpa batas)</p><input id="mDl" placeholder="Label promo, mis. Promo Akhir Tahun" value="'+(on?esc(k.promoLabel||''):'')+'" maxlength="40">';}
+function parseRp(raw){var t=String(raw==null?'':raw).toLowerCase().replace(/rp\.?|\s/g,'');if(!t)return 0;var m,n;
+  if((m=t.match(/^([\d.,]+)(jt|juta)$/))){n=parseFloat(m[1].replace(',','.'));return isNaN(n)?0:Math.round(n*1e6);}
+  if((m=t.match(/^([\d.,]+)(rb|ribu|k)$/))){n=parseFloat(m[1].replace(',','.'));return isNaN(n)?0:Math.round(n*1e3);}
+  n=parseInt(t.replace(/[^\d]/g,''),10);return isNaN(n)?0:n;}
+function rpTxt(raw){var v=parseRp(raw);return v?fmt(v):'Belum tau';}
+function genKode(){var c='ABCDEFGHJKMNPQRSTUVWXYZ23456789',a=new Uint8Array(5),k='';crypto.getRandomValues(a);for(var i=0;i<5;i++)k+=c[a[i]%c.length];return 'IZ-'+k;}
+function waUrl(text,no){return 'https://wa.me/'+(no===undefined?WA:no)+'?text='+encodeURIComponent(text);}
+function bukaWA(text,no){window.open(waUrl(text,no),'_blank');}  // dipanggil langsung dari klik (sebelum await) agar tidak diblokir
+function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},2600);}
+function ts(){return firebase.firestore.FieldValue.serverTimestamp();}
+function mask(n){n=String(n||'');return n.slice(0,2)+'***';}
+function fireErr(e){toast('Gagal: '+(e&&e.message?e.message:e));}
+function logAct(ai,isi){if(!S.fb||!S.owner)return;db.collection('logs').add({ai:ai,isi:clean(isi,200),t:ts()}).catch(function(){});}
+
+// ===== FIREBASE =====
+function setBadge(t,ok){var b=$('fbBadge');b.textContent=t;b.className='badge-fb'+(ok?' ok':'');}
+function initFirebase(){
+  try{
+    if(!firebaseConfig.apiKey||firebaseConfig.apiKey.indexOf('PASTE')!==-1){setBadge('⚠️ Firebase belum disetting',false);return;}
+    if(typeof firebase==='undefined'){setBadge('⚠️ Firebase gagal dimuat',false);return;}
+    firebase.initializeApp(firebaseConfig);db=firebase.firestore();auth=firebase.auth();S.fb=true;setBadge('☁️ Firebase aktif',true);
+    db.collection('katalog').onSnapshot(function(s){
+      if(s.empty){S.seeded=false;D.katalog=DEF;}
+      else{S.seeded=true;D.katalog=s.docs.map(function(d){var x=d.data();x.id=d.id;return x;}).sort(function(a,b){return (a.urut||0)-(b.urut||0);});}
+      renderAll();
+    },function(){setBadge('⚠️ Katalog gagal dimuat (cek aturan Firestore)',false);});
+    db.collection('nilai').where('tampil','==',true).onSnapshot(function(s){D.nilaiPub=s.docs.map(function(d){var x=d.data();x.id=d.id;return x;}).sort(function(a,b){return ((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0);});renderNilai();},function(){});
+    auth.onAuthStateChanged(function(u){
+      if(u&&u.email&&u.email.toLowerCase()===OWNER_EMAIL.toLowerCase()){jadiOwner(u);}
+      else if(u){auth.signOut();toast('Akun ini bukan Owner.');}
+      else{S.owner=false;stopOwner();updateUI();}
+    });
+  }catch(e){setBadge('⚠️ Firebase error: '+e.message,false);S.fb=false;}
+}
+function listen(name,key,order){var r=db.collection(name);if(order)r=r.orderBy(order,'desc').limit(100);
+  unsubs.push(r.onSnapshot(function(s){D[key]=s.docs.map(function(d){var x=d.data();x.id=d.id;return x;});renderAll();},function(e){toast('Gagal memuat '+name);}));}
+function jadiOwner(u){S.owner=true;$('ownerMail').textContent='Login sebagai: '+u.email;
+  listen('pesanan','pesanan','createdAt');listen('quotes','quotes','createdAt');listen('request','request','createdAt');listen('kritik','kritik','createdAt');listen('nilai','nilai','createdAt');listen('logs','logs','t');
+  updateUI();}
+function stopOwner(){unsubs.forEach(function(f){f();});unsubs=[];D.pesanan=[];D.quotes=[];D.request=[];D.kritik=[];D.nilai=[];D.logs=[];renderAll();}
+async function login(){var e=$('lEmail').value.trim(),p=$('lPass').value,er=$('lErr');er.style.display='none';
+  if(!S.fb){er.textContent='Firebase belum disetting.';er.style.display='block';return;}
+  if(!e||!p){er.textContent='Isi email dan password.';er.style.display='block';return;}
+  try{await auth.signInWithEmailAndPassword(e,p);$('lPass').value='';$('loginBox').classList.add('hidden');S.preview=false;showTab('dash');toast('Selamat datang, Owner!');}
+  catch(x){er.textContent='Login gagal. Cek email dan password.';er.style.display='block';}}
+async function resetPass(){var e=$('lEmail').value.trim();if(!e){toast('Isi email dulu');return;}if(!S.fb)return;
+  try{await auth.sendPasswordResetEmail(e);toast('Link reset dikirim ke email.');}catch(x){fireErr(x);}}
+async function logout(){try{if(auth)await auth.signOut();}catch(e){}S.owner=false;S.preview=false;stopOwner();S.hist=['home'];updateUI();showTab('home');toast('Keluar dari mode Owner.');}
+function lihatPublik(){S.preview=true;updateUI();showTab('home');}
+
+// ===== UI =====
+function masuk(){try{var u=new SpeechSynthesisUtterance('Bismillahirrahmanirrahim');u.lang='id-ID';u.rate=.85;speechSynthesis.speak(u);}catch(e){}$('splash').style.display='none';}
+function updateUI(){var b=document.body;b.classList.toggle('owner-on',S.owner);b.classList.toggle('preview-on',S.preview&&S.owner);buildNav();renderAll();}
+function buildNav(){var asOwner=S.owner&&!S.preview;
+  var it=asOwner?[['dash','🏠','Home'],['katalog','🛒','Katalog'],['order','📥','Order'],['quote','💰','Quotation'],['req','📝','Request']]
+                :[['home','🏠','Home'],['katalog','🛒','Katalog'],['request','📝','Request'],[S.owner?'dash':'login','⚙️',S.owner?'Dashboard':'Setting']];
+  $('nav').innerHTML=it.map(function(x){return '<button data-n="'+x[0]+'" class="'+(x[0]===S.tab?'on':'')+'"><span>'+x[1]+'</span>'+x[2]+'</button>';}).join('');}
+function showTab(t,isBack){
+  if(t==='login'){S.tab='katalog';showTab('katalog');$('loginBox').classList.remove('hidden');setTimeout(function(){$('loginBox').scrollIntoView({behavior:'smooth'});},100);return;}
+  if(OWNER_TABS.indexOf(t)!==-1){if(!S.owner){toast('Khusus Owner. Login lewat Setting.');showTab('login');return;}if(S.preview){S.preview=false;updateUI();}}
+  if(!isBack){if(S.hist[S.hist.length-1]!==t)S.hist.push(t);if(S.hist.length>20)S.hist.shift();}
+  S.tab=t;document.querySelectorAll('.tab').forEach(function(el){el.classList.toggle('show',el.id==='tab-'+t);});buildNav();window.scrollTo(0,0);}
+function goBack(){if(S.hist.length>1){S.hist.pop();showTab(S.hist[S.hist.length-1],true);}else showTab(S.owner&&!S.preview?'dash':'home',true);}
+var THEMES=[['izuha','💜','IZUHA','#7C3AED','#059669'],['ocean','🌊','OCEAN','#0284C7','#06B6D4'],['emerald','🌿','EMERALD','#059669','#14B8A6'],['sunset','🌅','SUNSET','#F97316','#DB2777'],['pink','🌸','PINK','#EC4899','#8B5CF6'],['aurora','🔮','AURORA','#0D9488','#A855F7'],['gold','🌟','GOLD','#EAB308','#F97316'],['midnight','🌙','MIDNIGHT','#1E1B4B','#0EA5E9']];
+function renderThemes(){var h=THEMES.map(function(x){return '<button data-t="'+x[0]+'" class="'+(x[0]===S.tema?'on':'')+'" style="background:linear-gradient(90deg,'+x[3]+','+x[4]+')">'+x[1]+' '+x[2]+'</button>';}).join('');
+  document.querySelectorAll('.themes').forEach(function(el){el.innerHTML=h;});}
+function setTema(t){if(!THEMES.some(function(x){return x[0]===t;}))t='izuha';S.tema=t;document.body.className=document.body.className.replace(/\bt-\w+/g,'').trim();document.body.classList.add('t-'+t);
+  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',THEMES.filter(function(x){return x[0]===t;})[0][3]);
+  renderThemes();try{localStorage.setItem('izuha_tema',t);}catch(e){}}
+function bukaTema(){modal('<h3>🎨 Ganti Tema</h3><p class="note">Pilih warna aplikasi sesukamu. Pilihan tersimpan di HP ini.</p><div class="themes big" style="margin-top:10px"></div><button class="btn full" onclick="tutup()">Selesai</button>');renderThemes();}
+function cari(v){S.q=(v||'').toLowerCase().trim();if($('qHome')&&document.activeElement!==$('qHome'))$('qHome').value=v;if($('qKat')&&document.activeElement!==$('qKat'))$('qKat').value=v;
+  clearTimeout(timer);timer=setTimeout(function(){renderKatalog();renderHasilHome();},200);}
+
+// ===== RENDER (per bagian) =====
+function renderAll(){renderStats();renderKatalog();renderDemo();renderHasilHome();renderOrders();renderQuotes();renderReq();renderNilaiOwner();renderNilai();renderLogs();renderAI();$('jmlK').textContent=D.katalog.length+' Aplikasi';}
+function omset(){return D.pesanan.reduce(function(a,o){return a+(o.status==='Dibayar'?(Number(o.hargaDeal)||0):0);},0);}
+function renderStats(){$('sK').textContent=D.katalog.length;$('sO').textContent=D.pesanan.length;$('sQ').textContent=D.quotes.filter(function(q){return q.status==='pending';}).length;$('sM').textContent=fmt(omset());}
+function filtered(){return D.katalog.filter(function(k){if(S.filter!=='all'&&k.kat!==S.filter)return false;if(S.q&&(k.nama+' '+k.desc+' '+k.kat).toLowerCase().indexOf(S.q)===-1)return false;return true;});}
+function renderKatalog(){var l=filtered();$('infoKat').textContent='Menampilkan '+l.length+' dari '+D.katalog.length+(S.fb?' • ☁️ Cloud':' • 📱 Bawaan');
+  $('seedBox').innerHTML=(S.owner&&S.fb&&!S.seeded)?'<div class="warn" style="margin:10px 0 0">Katalog masih bawaan. <button class="btn g" data-a="seed">☁️ Simpan Katalog Awal ke Cloud</button></div>':'';
+  if(!l.length){$('katList').innerHTML='<div class="card"><p>😅 Tidak ketemu. Coba kata lain atau <b style="color:var(--p);cursor:pointer" onclick="showTab(\'request\')">Request Custom ➡️</b></p></div>';return;}
+  $('katList').innerHTML=l.map(function(k){var pb=(S.owner&&!S.preview)?'<button class="btn a" data-a="qk" data-id="'+esc(k.id)+'">📄 Penawaran</button>':'';var pt=(S.owner&&!S.preview)?'':'<button class="btn a" data-a="twr" data-id="'+esc(k.id)+'">💬 Tawar</button>';var ob=(S.owner&&!S.preview)?'<button class="btn" data-a="cap" data-id="'+esc(k.id)+'">Caption</button>'+(S.seeded?'<button class="btn b" data-a="edk" data-id="'+esc(k.id)+'">✏️ Edit</button><button class="btn r" data-a="dlk" data-id="'+esc(k.id)+'">Hapus</button>':''):'';
+    return '<div class="card"><div class="kitem"><div class="ic">'+esc(k.icon)+'</div><div style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(k.nama)+'</b><span class="bd">'+esc(String(k.kat).toUpperCase())+'</span></div><p style="font-size:13px;margin:6px 0">'+esc(k.desc)+'</p><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+hargaHtml(k)+pb+pt+'</div><div class="row" style="margin:0"><button class="btn g" data-a="owa" data-id="'+esc(k.id)+'">🟢 Order via WA</button><button class="btn" data-a="shr" data-id="'+esc(k.id)+'">📤 Bagikan</button>'+ob+'</div></div></div></div></div>';}).join('');}
+var DEMO_URL={'Depot Air Galon':'demo/galon.html','Game Hafalan Hadist Anak':'demo/hadist.html'};
+function renderDemo(){$('demoList').innerHTML=D.katalog.filter(function(k){return k.kat!=='custom';}).sort(function(a,b){return (DEMO_URL[b.nama]?1:0)-(DEMO_URL[a.nama]?1:0);}).map(function(k){var u=DEMO_URL[k.nama];
+  var coba=u?'<a href="'+u+'" target="_blank" rel="noopener" class="btn g" style="text-decoration:none;display:inline-block">▶ Coba Demo</a> ':'';
+  return '<div class="card"><div style="display:flex;gap:12px"><div style="font-size:32px">'+esc(k.icon)+'</div><div style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(k.nama)+'</b>'+(u?'<span class="bd gr">BISA DICOBA</span>':'')+'</div><p style="font-size:13px;margin:4px 0">'+esc(k.desc)+'</p><div class="row" style="margin:0">'+coba+'<button class="btn" data-a="dem" data-id="'+esc(k.id)+'">'+(u?'💬 Tanya via WA':'▶ Minta Demo via WA')+'</button></div></div></div></div>';}).join('');}
+function renderHasilHome(){var h=$('hasilHome');if(!S.q){h.innerHTML='';return;}var l=filtered();
+  h.innerHTML=l.length?'<div class="note" style="font-weight:900">Ketemu '+l.length+':</div>'+l.map(function(k){return '<div class="box" style="cursor:pointer;display:flex;gap:10px;align-items:center;background:#fff;color:#111" onclick="showTab(\'katalog\')"><span style="font-size:22px">'+esc(k.icon)+'</span><div style="flex:1"><b style="font-size:13px">'+esc(k.nama)+'</b><div style="font-size:12px;color:var(--p);font-weight:900">'+hargaMini(k)+'</div></div>➡️</div>';}).join(''):'<div class="note">😅 Tidak ketemu "'+esc(S.q)+'".</div>';}
+function renderOrders(){if(!S.owner){$('orderList').innerHTML='';return;}
+  $('orderList').innerHTML=D.pesanan.length?D.pesanan.map(function(o){var wa=o.wa?'<button class="btn g" data-a="wao" data-id="'+esc(o.id)+'">💬 WA</button>':'';
+    return '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(o.nama)+'</b><span class="bd am">'+esc(o.id)+'</span></div><p class="note">'+esc(o.jenis)+' • WA: '+esc(o.wa||'-')+' • Budget: '+esc(rpTxt(o.budget))+'</p><p style="font-size:14px;margin:6px 0">'+esc(o.desc)+'</p>'+(o.hargaDeal?'<p class="note">Harga deal: <b>'+fmt(o.hargaDeal)+'</b></p>':'')+'<label class="note">Status order:</label><select data-a="sts" data-id="'+esc(o.id)+'">'+STATUS.map(function(s){return '<option'+(s===o.status?' selected':'')+'>'+s+'</option>';}).join('')+'</select><div class="row"><button class="btn g" data-a="qt" data-id="'+esc(o.id)+'">Buat Quotation</button><button class="btn d" data-a="kdl" data-id="'+esc(o.id)+'">📋 Kirim Kode Lacak</button>'+wa+'<button class="btn r" data-a="dlo" data-id="'+esc(o.id)+'">Hapus</button></div></div>';}).join(''):'<div class="card"><p>Belum ada order.</p></div>';}
+function renderQuotes(){if(!S.owner){return;}
+  $('quoteList').innerHTML=D.quotes.length?D.quotes.map(function(q){var bt=q.status==='pending'?'<div class="row"><button class="btn g" data-a="qok" data-id="'+esc(q.id)+'">SETUJU</button><button class="btn r" data-a="qno" data-id="'+esc(q.id)+'">TOLAK</button></div>':'';
+    return '<div class="box"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(q.judul)+'</b><span class="bd '+(q.status==='pending'?'am':'gr')+'">'+esc(String(q.status).toUpperCase())+'</span></div><div class="note">Order: '+esc(q.orderId||'-')+'</div><div style="font-size:12px;white-space:pre-wrap;margin-top:6px">'+esc(q.isi)+'</div><div style="font-weight:900;margin-top:6px">Estimasi: '+fmt(q.harga)+'</div>'+bt+'</div>';}).join(''):'<p class="note">Belum ada quotation.</p>';}
+function renderReq(){if(!S.owner)return;
+  $('reqList').innerHTML=D.request.length?D.request.map(function(r){return '<div class="box"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(r.nama)+' • '+esc(r.usaha||'-')+'</b><span class="bd am">'+esc(r.id)+'</span></div><div style="font-size:13px;margin:4px 0">'+esc(r.desc)+'</div><div class="note">'+esc(r.jenis)+' • Budget: '+esc(rpTxt(r.budget))+(r.diproses?' • ✅ sudah jadi order':'')+'</div><div class="row">'+(r.diproses?'':'<button class="btn g" data-a="r2o" data-id="'+esc(r.id)+'">➡️ Jadikan Order</button>')+'<button class="btn r" data-a="dlr" data-id="'+esc(r.id)+'">Hapus</button></div></div>';}).join(''):'<p class="note">Belum ada request.</p>';
+  $('kritList').innerHTML=D.kritik.length?D.kritik.map(function(k){return '<div class="box"><b>'+esc(k.nama)+'</b> • '+esc(k.jenis)+'<div style="font-size:13px;margin:4px 0">'+esc(k.isi)+'</div><button class="btn r" data-a="dlkr" data-id="'+esc(k.id)+'">Hapus</button></div>';}).join(''):'<p class="note">Belum ada kritik.</p>';}
+function renderLogs(){if(!S.owner)return;$('logList').innerHTML=D.logs.length?D.logs.slice(0,50).map(function(l){return '<div class="log"><b>'+esc(l.ai)+'</b> • '+esc(l.t&&l.t.toDate?l.t.toDate().toLocaleString('id-ID'):'...')+'<br>'+esc(l.isi)+'</div>';}).join(''):'<p class="note">Belum ada log.</p>';}
+function renderAI(){$('aiGrid').innerHTML=AIS.map(function(a){return '<div class="ai'+(a[0]===S.role?' on':'')+'" style="background:'+a[3]+'" data-a="ai" data-id="'+a[0]+'"><div style="font-size:24px">'+a[2]+'</div><b>'+a[1]+'</b><span>'+a[4]+'</span></div>';}).join('');}
+
+// ===== AKSI PUBLIK =====
+function waUmum(){bukaWA('Halo IZUHA COMPANY, saya mau tanya aplikasi jual beli / game edukasi / request custom. Boleh info katalognya?');}
+function kirimRequest(){var nama=clean($('rNama').value,50),usaha=clean($('rUsaha').value,80),jenis=$('rJenis').value,desc=clean($('rDesc').value),bud=clean($('rBudget').value,30);
+  if(!nama||!desc){toast('Isi nama dan kebutuhan dulu ya');return;}var kode=genKode();
+  bukaWA('Halo IZUHA COMPANY, saya mau REQUEST CUSTOM:\n\nKode: '+kode+'\nNama: '+nama+'\nUsaha: '+usaha+'\nJenis: '+jenis+'\nKebutuhan: '+desc+'\nBudget: '+(bud?rpTxt(bud):'Belum tau')+'\n\nMohon info demo + penawaran ya.');
+  if(S.fb)db.collection('request').doc(kode).set({nama:nama,usaha:usaha,jenis:jenis,desc:desc,budget:bud,createdAt:ts()}).catch(function(){});
+  ['rNama','rUsaha','rDesc','rBudget'].forEach(function(i){$(i).value='';});
+  $('hasilReq').innerHTML='<div class="box" style="margin-top:12px;background:#F0FDF4;color:#111"><b>✅ Request dikirim</b><p style="font-size:13px;margin:6px 0 0;color:#111">Simpan <b style="font-size:16px">'+kode+'</b> untuk cek status di menu 📦 Cek Order. Statusnya muncul setelah Owner memproses.</p></div>';}
+async function cekOrder(){var k=$('cKode').value.trim().toUpperCase(),o=$('hasilCek');if(!/^IZ-[A-Z0-9]{5}$/.test(k)){o.innerHTML='<div class="box">Format kode: IZ-XXXXX</div>';return;}
+  if(!S.fb){o.innerHTML='<div class="box">Layanan cek order belum aktif.</div>';return;}o.innerHTML='<div class="note">Mencari...</div>';
+  try{var d=await db.collection('lacak').doc(k).get();
+    if(!d.exists){o.innerHTML='<div class="box"><b>😅 Kode tidak ditemukan</b><p style="font-size:13px">Pastikan kodenya benar, atau Owner belum memprosesnya. Chat Owner jika perlu.</p><button class="btn g" onclick="waUmum()">💬 Chat Owner</button></div>';return;}
+    var x=d.data(),i=Math.max(0,STATUS.indexOf(x.status));
+    o.innerHTML='<div class="box"><b>'+esc(k)+'</b> • '+esc(x.nama||'')+'<div style="font-size:13px;margin:4px 0">'+esc(x.jenis||'')+'</div><div style="font-size:15px;font-weight:900">Status: '+esc(x.status)+'</div><div class="note">Tahap '+(i+1)+' dari '+STATUS.length+': '+STATUS.map(function(s,j){return j<=i?'<b>'+esc(s)+'</b>':esc(s);}).join(' → ')+'</div></div>';
+  }catch(e){o.innerHTML='<div class="box">Gagal memeriksa. Coba lagi nanti.</div>';}}
+function drawStars(){var h='';for(var i=1;i<=5;i++)h+='<span class="star'+(i<=S.bintang?' on':'')+'" data-a="star" data-id="'+i+'">★</span>';$('stars').innerHTML=h;}
+function starsStr(v){v=Math.round(Number(v)||0);return '★★★★★'.slice(0,v)+'☆☆☆☆☆'.slice(0,5-v);}
+function starsAvg(a){return '<span style="position:relative;display:inline-block;color:#CBD5E1;letter-spacing:2px">★★★★★<span style="position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;width:'+Math.max(0,Math.min(100,a/5*100))+'%;color:#F59E0B">★★★★★</span></span>';}
+function renderNilai(){var l=D.nilaiPub||[],n=l.length,sum=0;l.forEach(function(x){sum+=Number(x.bintang)||0;});var avg=n?Math.round(sum/n*10)/10:0;
+  if($('nilaiRingkas'))$('nilaiRingkas').innerHTML=n?'<div style="font-size:34px;font-weight:900;color:var(--p)">'+avg.toFixed(1)+' <span style="font-size:16px;color:#64748B">/ 5</span></div><div style="font-size:24px">'+starsAvg(avg)+'</div><div class="note">'+n+' penilaian</div>':'<div class="note" style="font-weight:900">Belum ada penilaian</div>';
+  if($('nilaiSub'))$('nilaiSub').textContent=n?avg.toFixed(1)+'/5 ★ ('+n+')':'Beri Penilaian';
+  if($('nilaiList'))$('nilaiList').innerHTML=n?l.slice(0,20).map(function(x){return '<div class="box"><b>'+esc(x.nama)+'</b> <span style="color:#F59E0B">'+starsStr(x.bintang)+'</span><div style="font-size:13px;margin-top:4px">'+esc(x.komentar)+'</div></div>';}).join(''):'<p style="font-size:13px;margin:6px 0 0">Belum ada testimoni. Testimoni hanya ditampilkan dari pelanggan asli yang sudah disetujui Owner.</p>';}
+function renderNilaiOwner(){if(!S.owner||!$('nilaiOwner'))return;var l=D.nilai.slice().sort(function(a,b){return (a.tampil?1:0)-(b.tampil?1:0);});
+  $('nilaiOwner').innerHTML=l.length?l.map(function(x){return '<div class="box"><b>'+esc(x.nama)+'</b> <span style="color:#F59E0B">'+starsStr(x.bintang)+'</span> <span class="bd '+(x.tampil?'gr':'am')+'">'+(x.tampil?'TAMPIL':'MENUNGGU')+'</span><div style="font-size:13px;margin:4px 0">'+esc(x.komentar)+'</div><div class="row">'+(x.tampil?'<button class="btn" style="background:#64748B" data-a="nsy" data-id="'+esc(x.id)+'">Sembunyikan</button>':'<button class="btn g" data-a="nok" data-id="'+esc(x.id)+'">✅ Setujui</button>')+'<button class="btn r" data-a="dln" data-id="'+esc(x.id)+'">Hapus</button></div></div>';}).join(''):'<p class="note">Belum ada penilaian.</p>';}
+function resetNilai(){$('nNama').value='';$('nKomen').value='';S.bintang=0;drawStars();$('bintangLbl').textContent='Klik bintang untuk menilai';}
+function kirimNilai(){var n=clean($('nNama').value,50),k=clean($('nKomen').value,300);if(!S.bintang||!n||!k){toast('Pilih bintang, isi nama dan komen');return;}
+  if(!S.fb){bukaWA('Halo IZUHA COMPANY, saya mau kasih NILAI:\n\nNama: '+n+'\nBintang: '+S.bintang+' / 5\nKomen: '+k);resetNilai();return;}
+  var sudah=false;try{sudah=!!localStorage.getItem('izuha_nilai');}catch(e){}
+  if(sudah){toast('Kamu sudah memberi penilaian di HP ini, terima kasih!');return;}
+  db.collection('nilai').add({bintang:S.bintang,nama:n,komentar:k,tampil:false,createdAt:ts()}).then(function(){try{localStorage.setItem('izuha_nilai',String(Date.now()));}catch(e){}resetNilai();toast('Terima kasih! Penilaianmu tampil setelah disetujui Owner.');}).catch(function(){toast('Gagal mengirim, coba lagi ya');});}
+function kirimKritik(){var n=clean($('kNama').value,50),j=$('kJenis').value,i=clean($('kIsi').value);if(!n||!i){toast('Isi nama dan pesan dulu ya');return;}
+  bukaWA('Halo IZUHA COMPANY, KRITIK & SARAN:\n\nNama: '+n+'\nJenis: '+j+'\nIsi: '+i);
+  if(S.fb)db.collection('kritik').add({nama:n,jenis:j,isi:i,createdAt:ts()}).catch(function(){});
+  $('kNama').value='';$('kIsi').value='';toast('Terima kasih atas masukannya!');}
+function byId(arr,id){for(var i=0;i<arr.length;i++)if(arr[i].id===id)return arr[i];return null;}
+function bagikanKatalog(){var t='Katalog IZUHA COMPANY - Software House:\n'+D.katalog.map(function(k){return '- '+k.nama+' : '+hargaWA(k);}).join('\n')+'\n\nMau yang mana? Chat saja di sini ya!';window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');}
+
+function formOrderKatalog(id){var k=byId(D.katalog,id);if(!k)return;
+  modal('<h3>🛒 Pesan: '+esc(k.nama)+'</h3><p class="note">'+hargaNote(k)+', final dikonfirmasi Owner). Isi data singkat, lalu lanjut ke WhatsApp.</p><input id="okN" placeholder="Nama kamu" maxlength="50"><input id="okU" placeholder="Usaha kamu (boleh kosong)" maxlength="80"><div class="row"><button class="btn g" style="flex:1;padding:12px" data-a="owk" data-id="'+esc(k.id)+'">📤 KIRIM VIA WA</button><button class="btn" style="background:#64748B" onclick="tutup()">Batal</button></div>');}
+function kirimOrderKatalog(id){var k=byId(D.katalog,id);if(!k)return;var nama=clean($('okN').value,50),usaha=clean($('okU').value,80);
+  if(!nama){toast('Isi nama dulu ya');return;}
+  var kode=genKode(),jenis={game:'Game Edukasi',custom:'Custom Request - Aplikasi Apapun'}[k.kat]||'Aplikasi Penjualan',desc='ORDER KATALOG: '+k.nama+' ('+hargaInfo(k)+')';
+  bukaWA('Halo IZUHA COMPANY, saya mau pesan:\n- '+k.nama+' ('+hargaInfo(k)+')\n\nKode: '+kode+'\nNama: '+nama+'\nUsaha: '+usaha+'\n\nMohon info demo + total ya. Pembayaran: Cash / Transfer (konfirmasi ke Owner). Terima kasih.');
+  if(S.fb)db.collection('request').doc(kode).set({nama:nama,usaha:usaha,jenis:jenis,desc:desc,budget:String(hargaNow(k)||''),createdAt:ts()}).catch(function(){});
+  modal('<h3>✅ Pesanan dikirim</h3><p style="font-size:13px">Lanjutkan chat di WhatsApp yang terbuka.'+(S.fb?' Simpan <b style="font-size:18px">'+kode+'</b> untuk cek status di menu 📦 Cek Order. Statusnya muncul setelah Owner memproses pesananmu.':'')+'</p><button class="btn full" onclick="tutup()">OK</button>');}
+
+function formPenawaranKatalog(id){var k=byId(D.katalog,id);if(!k)return;
+  modal('<h3>📄 Buat Penawaran</h3><p class="note">'+esc(k.nama)+'. Dibuat sebagai order baru + draft quotation (menunggu persetujuanmu di menu Quotation).</p><input id="pqN" placeholder="Nama calon pembeli" maxlength="50"><input id="pqW" placeholder="No WA (boleh kosong)" maxlength="20" inputmode="tel"><input id="pqH" placeholder="Harga penawaran" value="'+esc(fmt(hargaNow(k)).replace('Rp ',''))+'"><p class="note">Harga bisa diubah, mis. untuk diskon: 2jt / 2.300.000</p><div class="row"><button class="btn g" style="flex:1;padding:12px" data-a="qkb" data-id="'+esc(k.id)+'">✅ BUAT PENAWARAN</button><button class="btn" style="background:#64748B" onclick="tutup()">Batal</button></div>');}
+function buatPenawaranKatalog(id){var k=byId(D.katalog,id);if(!k)return;var nama=clean($('pqN').value,50),wa=clean($('pqW').value,20),h=parseRp($('pqH').value)||hargaNow(k)||0;
+  if(!nama){toast('Isi nama calon pembeli');return;}if(!h){toast('Harga tidak valid');return;}
+  var jenis={game:'Game Edukasi',custom:'Custom Request - Aplikasi Apapun'}[k.kat]||'Aplikasi Penjualan';
+  buatOrderData({nama:nama,wa:wa,jenis:jenis,desc:'PENAWARAN KATALOG: '+k.nama+(promoAktif(k)?' (promo, normal '+fmt(k.harga)+')':''),budget:'',harga:h}).then(function(kode){tutup();toast('Penawaran '+kode+' dibuat (draft)');showTab('quote');}).catch(fireErr);}
+
+function formTawar(id){var k=byId(D.katalog,id);if(!k)return;
+  modal('<h3>💬 Tawar Harga</h3><p class="note">'+esc(k.nama)+' • harga saat ini <b>'+esc(fmt(hargaNow(k)))+'</b>'+(promoAktif(k)?' (normal <s>'+esc(fmt(k.harga))+'</s>)':'')+'. Tulis harga yang kamu mau, Owner akan membalas lewat WhatsApp. Harga final tetap ditentukan Owner.</p><input id="twN" placeholder="Nama kamu" maxlength="50"><input id="twU" placeholder="Usaha kamu (boleh kosong)" maxlength="80"><input id="twH" placeholder="Harga tawaranmu: 2jt / 1.800.000" maxlength="20" inputmode="text"><div class="row"><button class="btn g" style="flex:1;padding:12px" data-a="twk" data-id="'+esc(k.id)+'">📤 KIRIM TAWARAN VIA WA</button><button class="btn" style="background:#64748B" onclick="tutup()">Batal</button></div>');}
+function kirimTawar(id){var k=byId(D.katalog,id);if(!k)return;var nama=clean($('twN').value,50),usaha=clean($('twU').value,80),h=parseRp($('twH').value);
+  if(!nama){toast('Isi nama dulu ya');return;}if(!h){toast('Isi harga tawaran, contoh 1,8jt');return;}
+  var kode=genKode(),jenis={game:'Game Edukasi',custom:'Custom Request - Aplikasi Apapun'}[k.kat]||'Aplikasi Penjualan',desc='TAWAR HARGA: '+k.nama+' (harga saat ini '+hargaInfo(k)+') - tawaran '+fmt(h);
+  bukaWA('Halo IZUHA COMPANY, saya mau TAWAR harga:\n- '+k.nama+' (harga saat ini '+hargaInfo(k)+')\n\nKode: '+kode+'\nNama: '+nama+'\nUsaha: '+usaha+'\nHarga tawaran: '+fmt(h)+'\n\nApakah bisa di harga itu? Mohon info ya. Terima kasih.');
+  if(S.fb)db.collection('request').doc(kode).set({nama:nama,usaha:usaha,jenis:jenis,desc:desc,budget:String(h),createdAt:ts()}).catch(function(){});
+  modal('<h3>✅ Tawaran dikirim</h3><p style="font-size:13px">Tawaranmu <b>'+esc(fmt(h))+'</b> untuk '+esc(k.nama)+' sudah diteruskan ke WhatsApp Owner. Tawaran belum berarti disetujui, Owner yang membalas dengan harga final.'+(S.fb?' Simpan <b style="font-size:18px">'+kode+'</b> untuk cek status di menu 📦 Cek Order.':'')+'</p><button class="btn full" onclick="tutup()">OK</button>');}
+
+// ===== AKSI OWNER =====
+function modal(html){$('modalBody').innerHTML=html;$('modal').classList.remove('hidden');}
+function tutup(){$('modal').classList.add('hidden');}
+function formKatalog(id){var k=id?byId(D.katalog,id):{kat:'penjualan',nama:'',harga:'',desc:'',icon:'📱'};if(!S.seeded&&S.fb&&!id){toast('Simpan katalog awal ke cloud dulu');return;}
+  modal('<h3>'+(id?'✏️ Edit':'➕ Tambah')+' Katalog</h3><input id="mN" placeholder="Nama" value="'+esc(k.nama)+'" maxlength="80"><input id="mH" placeholder="Harga: 750rb / 1jt / 1.500.000" value="'+esc(k.harga)+'">'+promoForm(k)+'<select id="mK"><option value="penjualan"'+(k.kat==='penjualan'?' selected':'')+'>Penjualan</option><option value="game"'+(k.kat==='game'?' selected':'')+'>Game</option><option value="custom"'+(k.kat==='custom'?' selected':'')+'>Custom</option></select><input id="mI" placeholder="Emoji ikon" value="'+esc(k.icon)+'" maxlength="4"><textarea id="mD" placeholder="Deskripsi" maxlength="300">'+esc(k.desc)+'</textarea><div class="row"><button class="btn g" data-a="svk" data-id="'+esc(id||'')+'">Simpan</button><button class="btn r" onclick="tutup()">Batal</button></div>');}
+function simpanKatalog(id){var n=clean($('mN').value,80),h=parseRp($('mH').value);if(!n||!h){toast('Nama dan harga wajib diisi');return;}
+  var data={nama:n,harga:h,kat:$('mK').value,icon:clean($('mI').value,4)||'📱',desc:clean($('mD').value,300)};
+  var dt=$('mDt').value,dv=$('mDv').value,hp=0,sd=$('mDs').value||'';
+  if(dt==='persen'){var pc=parseFloat(String(dv).replace(',','.'));if(!(pc>=1&&pc<=90)){toast('Diskon persen harus 1 sampai 90');return;}hp=Math.round(h*(1-pc/100)/1000)*1000;}
+  else if(dt==='harga'){hp=parseRp(dv);if(!hp){toast('Isi harga promo');return;}}
+  if(dt&&!(hp>0&&hp<h)){toast('Harga promo harus lebih kecil dari harga awal');return;}
+  if(dt&&sd&&sd<hariIni()){toast('Tanggal berakhir sudah lewat');return;}
+  data.hargaPromo=dt?hp:0;data.promoSampai=dt?sd:'';data.promoLabel=dt?clean($('mDl').value,40):'';
+  var ref=id?db.collection('katalog').doc(id):db.collection('katalog').doc();if(!id)data.urut=Date.now();
+  ref.set(data,{merge:true}).then(function(){tutup();toast('Katalog tersimpan');logAct('OWNER',(id?'Edit':'Tambah')+' katalog: '+n+' '+fmt(h)+(data.hargaPromo?' | promo '+fmt(data.hargaPromo):''));}).catch(fireErr);}
+function seedKatalog(){var b=db.batch();DEF.forEach(function(k){var r=db.collection('katalog').doc(k.id);b.set(r,{nama:k.nama,harga:k.harga,kat:k.kat,icon:k.icon,desc:k.desc,urut:k.urut});});b.commit().then(function(){toast('Katalog awal tersimpan di cloud');}).catch(fireErr);}
+function hapusKatalog(id){var k=byId(D.katalog,id);if(k&&confirm('Hapus "'+k.nama+'" dari katalog?'))db.collection('katalog').doc(id).delete().then(function(){logAct('OWNER','Hapus katalog: '+k.nama);}).catch(fireErr);}
+function tulisLacak(o,status){return db.collection('lacak').doc(o.id).set({status:status,jenis:o.jenis||'',nama:mask(o.nama),updatedAt:ts()});}
+function buatOrderData(d){var kode=d.kode||genKode();var est=d.harga||parseRp(d.budget)||(d.jenis.indexOf('Game')!==-1?500000:d.jenis.indexOf('Custom')!==-1?2000000:850000);
+  var o={nama:d.nama,wa:d.wa||'',jenis:d.jenis,desc:d.desc,budget:d.budget||'',status:'Baru',hargaDeal:0,createdAt:ts()};
+  var b=db.batch();b.set(db.collection('pesanan').doc(kode),o);b.set(db.collection('lacak').doc(kode),{status:'Baru',jenis:d.jenis,nama:mask(d.nama),updatedAt:ts()});
+  b.set(db.collection('quotes').doc(),{judul:'Quotation untuk '+d.nama,orderId:kode,isi:'Halo '+d.nama+',\nTerima kasih sudah request '+d.jenis+'.\n\nKebutuhan: '+d.desc+'\n'+(d.harga?'Harga katalog: '+fmt(d.harga):'Budget pemesan: '+rpTxt(d.budget))+'\n\nRencana kerja (draft):\n- Analisa kebutuhan\n- Pembuatan aplikasi\n- Revisi 2x gratis\n\nHarga ini MASIH DRAFT, menunggu persetujuan Owner.',harga:est,status:'pending',createdAt:ts()});
+  return b.commit().then(function(){logAct('AI STRATEGIST','Draft quotation untuk '+d.nama+' ('+fmt(est)+') - menunggu approval');return kode;});}
+function buatOrder(){var d={nama:clean($('oNama').value,50),wa:clean($('oWA').value,20),jenis:$('oJenis').value,desc:clean($('oDesc').value),budget:clean($('oBudget').value,30)};
+  if(!d.nama||!d.desc){toast('Isi nama dan kebutuhan');return;}
+  buatOrderData(d).then(function(k){['oNama','oWA','oDesc','oBudget'].forEach(function(i){$(i).value='';});toast('Order '+k+' dibuat + draft quotation');showTab('quote');}).catch(fireErr);}
+function reqKeOrder(id){var r=byId(D.request,id);if(!r)return;var wa=prompt('No WA pemesan (boleh kosong):','')||'';
+  buatOrderData({kode:id,nama:r.nama,wa:wa,jenis:r.jenis,desc:r.desc+(r.usaha?' (Usaha: '+r.usaha+')':''),budget:r.budget}).then(function(){return db.collection('request').doc(id).update({diproses:true});}).then(function(){toast('Request jadi order '+id);}).catch(fireErr);}
+function ubahStatus(id,st){var o=byId(D.pesanan,id);if(!o)return;var upd={status:st};
+  if(st==='Dibayar'){var h=parseRp(prompt('Harga deal final yang dibayar (1jt / 750rb):',String(o.hargaDeal||quoteHarga(id)||'')));if(!h){toast('Status batal diubah: harga deal wajib diisi');renderOrders();return;}upd.hargaDeal=h;}
+  var b=db.batch();b.update(db.collection('pesanan').doc(id),upd);b.set(db.collection('lacak').doc(id),{status:st,jenis:o.jenis||'',nama:mask(o.nama),updatedAt:ts()});
+  b.commit().then(function(){logAct('OWNER','Order '+id+' → '+st+(upd.hargaDeal?' ('+fmt(upd.hargaDeal)+')':''));}).catch(fireErr);}
+function quoteHarga(id){for(var i=0;i<D.quotes.length;i++)if(D.quotes[i].orderId===id&&D.quotes[i].status==='disetujui')return D.quotes[i].harga;return 0;}
+function hapusOrder(id){if(!confirm('Hapus order '+id+'? Kode lacak ikut terhapus.'))return;var b=db.batch();b.delete(db.collection('pesanan').doc(id));b.delete(db.collection('lacak').doc(id));b.commit().then(function(){logAct('OWNER','Hapus order '+id);}).catch(fireErr);}
+function buatQuote(id){var o=byId(D.pesanan,id);if(!o)return;var h=parseRp(prompt('Harga penawaran untuk '+o.nama+' (1jt / 750rb):','1jt'));if(!h)return;
+  db.collection('quotes').add({judul:'Quotation untuk '+o.nama,orderId:id,isi:'Request: '+o.desc+'\nJenis: '+o.jenis+'\n\nPenawaran IZUHA:\n- Aplikasi jadi + link\n- Panduan pakai\n- Revisi 2x',harga:h,status:'pending',createdAt:ts()}).then(function(){logAct('OWNER','Quotation manual '+id+' '+fmt(h));showTab('quote');}).catch(fireErr);}
+function ubahQuote(id,st){db.collection('quotes').doc(id).update({status:st}).then(function(){logAct('OWNER','Quotation '+st);if(st==='disetujui')toast('Disetujui. Boleh dikirim ke pembeli via WA.');}).catch(fireErr);}
+function kirimKode(id){var o=byId(D.pesanan,id);if(!o)return;var no=(o.wa||'').replace(/[^\d]/g,'');if(no.indexOf('0')===0)no='62'+no.slice(1);
+  bukaWA('Halo '+o.nama+', ini IZUHA COMPANY. Pesananmu tercatat dengan Kode Lacak: '+id+'\nCek statusnya kapan saja di menu "Cek Order" di aplikasi kami.',no||'');}
+function hapusDoc(col,id){if(confirm('Hapus data ini?'))db.collection(col).doc(id).delete().catch(fireErr);}
+function exportData(){var d={katalog:D.katalog,pesanan:D.pesanan,quotes:D.quotes,request:D.request,kritik:D.kritik,exportedAt:new Date().toISOString()};var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download='izuha-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();toast('Backup diunduh. Berisi data pembeli, simpan dengan aman.');}
+
+// ===== TIM AI =====
+function tambahChat(w,t,id){var c=$('chat');c.insertAdjacentHTML('beforeend','<div class="'+(w==='OWNER'?'o':w==='SYSTEM'?'s':'')+'"'+(id?' id="'+id+'"':'')+'><b>'+esc(w)+'</b><div class="t">'+esc(t)+'</div></div>');c.scrollTop=c.scrollHeight;}
+function quick(t){$('aiIn').value=t;kirimAI();}
+function tokenAI(paksa){var t='';try{t=sessionStorage.getItem('izuha_ai_token')||'';}catch(e){}if(!t||paksa){t=prompt('Masukkan Token Tim AI (TIM_AI_TOKEN dari Vercel):')||'';try{if(t)sessionStorage.setItem('izuha_ai_token',t);}catch(e){}}return t;}
+function templateAI(role,teks){var l=teks.toLowerCase();
+  if(/diskon|jebakan|langsung kirim|50%/.test(l))return 'DITOLAK SESUAI RULES: harga/diskon final hanya boleh ditentukan Owner, dan pengiriman ke pembeli harus lewat approval Owner.';
+  if(l.indexOf('omset')!==-1)return 'Omset tercatat: '+fmt(omset())+' dari order berstatus Dibayar. Total order: '+D.pesanan.length+'.';
+  if(role==='ANALYST')return 'Total katalog: '+D.katalog.length+'\nTotal order: '+D.pesanan.length+'\nOmset: '+fmt(omset())+'\nProduk terlaris: Data tidak ditemukan.';
+  return '(Mode template) '+role+' menerima: "'+teks+'". Hubungkan server /api/tim-ai agar AI menjawab sungguhan.';}
+async function kirimAI(){var inp=$('aiIn'),teks=clean(inp.value,300);if(!teks||!S.owner)return;var role=S.role;tambahChat('OWNER',teks);logAct(role,'Perintah: '+teks);inp.value='';
+  var tk=tokenAI(false);tambahChat('SYSTEM','⏳ '+role+' sedang menjawab...','ldAI');
+  function stop(){var l=$('ldAI');if(l)l.remove();}
+  function tpl(why){stop();tambahChat(role,templateAI(role,teks)+'\n\n---\n[MODE TEMPLATE] '+why);}
+  if(!tk){tpl('Token belum diisi.');return;}
+  try{var konteks={katalog:D.katalog,orders:D.pesanan.map(function(o){return {nama:o.nama,jenis:o.jenis,desc:o.desc,budget:o.budget,status:o.status};}),quotes:D.quotes.map(function(q){return {judul:q.judul,harga:q.harga,status:q.status};}),omset:omset(),logs:D.logs.slice(0,10).map(function(l){return {ai:l.ai,isi:l.isi};})};
+    var r=await fetch('/api/tim-ai',{method:'POST',headers:{'Content-Type':'application/json','x-owner-token':tk},body:JSON.stringify({role:role,message:teks,konteks:konteks})});
+    var d={};try{d=await r.json();}catch(e){}
+    if(r.status===401){try{sessionStorage.removeItem('izuha_ai_token');}catch(e){}tpl('Token salah. Kirim lagi untuk mengisi token baru.');return;}
+    if(r.status===404){tpl('Server /api/tim-ai belum terpasang.');return;}
+    if(!r.ok||!d.reply){tpl('Server error: '+(d.error||r.status));return;}
+    stop();var ex='';if(d.peringatan&&d.peringatan.length)ex+='\n\n⚠️ PERLU DICEK OWNER:\n- '+d.peringatan.join('\n- ');
+    ex+=d.draft?'\n\n---\n[DRAFT] Butuh persetujuan Owner sebelum dikirim / dipakai.':'\n\n---\n[Claude] Cek dulu angkanya sebelum dipakai.';
+    tambahChat(role,d.reply+ex);if(d.peringatan&&d.peringatan.length)logAct(role,'⚠️ '+d.peringatan.join(' | '));
+  }catch(e){tpl('Tidak bisa menghubungi server: '+e.message);}}
+
+// ===== EVENT =====
+document.addEventListener('click',function(e){
+  var n=e.target.closest('#nav [data-n]');if(n){var t=n.getAttribute('data-n');showTab(t==='login'?'login':t);return;}
+  var b=e.target.closest('[data-a]');if(!b||b.tagName==='SELECT')return;var a=b.getAttribute('data-a'),id=b.getAttribute('data-id'),k;
+  if(a==='owa'){formOrderKatalog(id);}
+  else if(a==='owk'){kirimOrderKatalog(id);}
+  else if(a==='twr'){formTawar(id);}
+  else if(a==='twk'){kirimTawar(id);}
+  else if(a==='shr'){k=byId(D.katalog,id);if(k)window.open('https://wa.me/?text='+encodeURIComponent('Halo! Info aplikasi dari IZUHA COMPANY:\n\n'+k.nama+' - '+hargaWA(k)+'\n'+k.desc+'\n\nBoleh info demo + totalnya?'),'_blank');}
+  else if(a==='dem'){k=byId(D.katalog,id);if(k)bukaWA('Halo IZUHA COMPANY, saya mau minta demo: '+k.nama+'. Boleh dikirimkan?');}
+  else if(a==='star'){S.bintang=+id;drawStars();$('bintangLbl').textContent='Kamu kasih '+id+' bintang, terima kasih!';}
+  else if(a==='cap'){k=byId(D.katalog,id);if(k){showTab('ai');S.role='MARKETING';$('aiLbl').textContent='AI Marketing Aktif';renderAI();$('aiIn').value='Bikinin caption jualan untuk '+k.nama+' harga '+hargaTeks(k)+' - '+k.desc;kirimAI();}}
+  else if(a==='ai'){S.role=id;$('aiLbl').textContent=AIS.filter(function(x){return x[0]===id;})[0][1]+' Aktif';tambahChat('SYSTEM','Kamu sekarang ngobrol dengan '+id+'. Tidak boleh menentukan harga final atau janji tanpa izin Owner.');renderAI();}
+  else if(!S.owner)return;
+  else if(a==='edk')formKatalog(id);else if(a==='svk')simpanKatalog(id||null);else if(a==='dlk')hapusKatalog(id);else if(a==='seed')seedKatalog();
+  else if(a==='qk')formPenawaranKatalog(id);else if(a==='qkb')buatPenawaranKatalog(id);else if(a==='qt')buatQuote(id);else if(a==='qok')ubahQuote(id,'disetujui');else if(a==='qno')ubahQuote(id,'ditolak');
+  else if(a==='kdl')kirimKode(id);else if(a==='dlo')hapusOrder(id);else if(a==='r2o')reqKeOrder(id);
+  else if(a==='dlr')hapusDoc('request',id);else if(a==='dlkr')hapusDoc('kritik',id);
+  else if(a==='nok')db.collection('nilai').doc(id).update({tampil:true}).then(function(){logAct('OWNER','Setujui penilaian');}).catch(fireErr);
+  else if(a==='nsy')db.collection('nilai').doc(id).update({tampil:false}).then(function(){logAct('OWNER','Sembunyikan penilaian');}).catch(fireErr);
+  else if(a==='dln')hapusDoc('nilai',id);
+  else if(a==='wao'){var o=byId(D.pesanan,id);if(o){var no=(o.wa||'').replace(/[^\d]/g,'');if(no.indexOf('0')===0)no='62'+no.slice(1);bukaWA('Halo '+o.nama+', ini IZUHA COMPANY. Soal order "'+o.desc+'", ada kabar terbaru ya.',no);}}
+});
+document.addEventListener('change',function(e){var s=e.target.closest('select[data-a="sts"]');if(s&&S.owner)ubahStatus(s.getAttribute('data-id'),s.value);});
+$('filterBar').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.filter=b.getAttribute('data-f');this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});renderKatalog();});
+document.addEventListener('click',function(e){var b=e.target.closest('.themes button[data-t]');if(b)setTema(b.getAttribute('data-t'));});
+$('lPass').addEventListener('keydown',function(e){if(e.key==='Enter')login();});
+$('aiIn').addEventListener('keydown',function(e){if(e.key==='Enter')kirimAI();});
+$('modal').addEventListener('click',function(e){if(e.target===this)tutup();});
+
+try{var tm='izuha';try{tm=localStorage.getItem('izuha_tema')||'izuha';}catch(e){}setTema(tm);drawStars();initFirebase();updateUI();showTab('home');tambahChat('SYSTEM','Selamat datang di IZUHA V4.0. Pilih AI lalu beri perintah.');}
+catch(e){var bx=$('err');bx.style.display='block';bx.textContent='ERROR saat memulai: '+e.message;}
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body>
+</html>
