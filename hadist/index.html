@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEMO - Game Hafalan Hadist Anak | IZUHA COMPANY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#F5F3FF;color:#111827;padding-bottom:30px}
+.demo{background:#F59E0B;color:#111;text-align:center;font-weight:900;font-size:12px;padding:8px}
+.wrap{max-width:520px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+h1{margin:0;font-size:20px;color:#4C1D95}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#4C1D95}
+.bar{height:8px;background:#E9D5FF;border-radius:99px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:#7C3AED;width:0;transition:width .3s}
+.hadist{background:#F5F3FF;border-right:5px solid #7C3AED;border-radius:12px;padding:14px;font-size:16px;line-height:1.6;margin:10px 0}
+.rawi{font-size:12px;color:#64748B;margin-top:6px}
+.opt{display:block;width:100%;text-align:left;border:2px solid #DDD6FE;background:#fff;border-radius:14px;padding:14px;margin-top:8px;font-size:15px;font-weight:700;cursor:pointer;color:#111}
+.opt.ok{background:#D1FAE5;border-color:#059669}
+.opt.no{background:#FEE2E2;border-color:#EF4444}
+.opt:disabled{cursor:default}
+.btn{border:0;border-radius:999px;padding:13px 18px;font-size:14px;font-weight:900;cursor:pointer;color:#fff;background:#7C3AED;width:100%;margin-top:12px}
+.btn.g{background:#059669}.btn.o{background:#fff;color:#4C1D95;border:2px solid #DDD6FE}
+.fb{margin-top:10px;font-weight:800;font-size:14px;min-height:20px}
+.stars{font-size:34px;text-align:center;letter-spacing:4px}
+.skor{font-size:40px;font-weight:900;text-align:center;color:#7C3AED}
+.hide{display:none}
+a.back{font-size:12px;color:#4C1D95;font-weight:800;text-decoration:none}
+.note{font-size:12px;color:#64748B;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="demo">MODE DEMO • 5 soal contoh dari 15 hadist di versi asli</div>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← Kembali ke IZUHA</a><span id="skorTop">Skor: 0</span></div>
+  <div class="card" id="quiz">
+    <h1>📖 Game Hafalan Hadist</h1>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="note" id="no"></div>
+    <div class="hadist" id="had"></div>
+    <b id="tanya"></b>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <button class="btn hide" id="next" onclick="lanjut()">Lanjut ➡️</button>
+  </div>
+  <div class="card hide" id="hasil">
+    <div class="stars" id="bintang"></div>
+    <div class="skor" id="skorAkhir"></div>
+    <p style="text-align:center;font-weight:800" id="pesan"></p>
+    <button class="btn" onclick="mulai()">🔄 Main Lagi</button>
+  </div>
+  <div class="card" style="background:#FFFBEB;border:2px solid #F59E0B">
+    <b>Suka dengan demo ini?</b>
+    <p class="note" style="margin:6px 0 0">Versi asli: 15 hadist, hafalan + kuis tanpa batas, skor tersimpan, poster hadist, dan bisa disesuaikan nama/logo sekolah atau TPQ kamu.</p>
+    <a id="cta" target="_blank" rel="noopener"><button class="btn g">🟢 Pesan Versi Asli via WA</button></a>
+    <p class="note">Catatan: teks hadist di demo adalah terjemahan ringkas untuk contoh. Versi asli disusun bersama pengajar sebelum dipakai anak.</p>
+  </div>
+</div>
+<script>
+var Q=[
+{h:'"Sesungguhnya setiap amal tergantung pada niatnya."',r:'HR. Bukhari & Muslim',q:'Setiap amal tergantung pada apa?',o:['Niat','Harta','Tempat'],a:0},
+{h:'"Senyummu kepada saudaramu adalah sedekah."',r:'HR. Tirmidzi',q:'Senyum kepada saudara sama dengan apa?',o:['Sedekah','Hutang','Hukuman'],a:0},
+{h:'"Barangsiapa beriman kepada Allah dan hari akhir, hendaklah berkata baik atau diam."',r:'HR. Bukhari & Muslim',q:'Kalau tidak bisa berkata baik, sebaiknya...',o:['Diam','Berteriak','Berbohong'],a:0},
+{h:'"Sebaik-baik kalian adalah yang belajar Al-Qur\'an dan mengajarkannya."',r:'HR. Bukhari',q:'Orang terbaik belajar Al-Qur\'an dan...',o:['Mengajarkannya','Mengabaikannya','Menyembunyikannya'],a:0},
+{h:'"Tidaklah beriman salah seorang dari kalian sampai ia mencintai untuk saudaranya apa yang ia cintai untuk dirinya sendiri."',r:'HR. Bukhari & Muslim',q:'Kita mencintai untuk saudara apa yang kita...',o:['Cintai untuk diri sendiri','Benci','Tidak pedulikan'],a:0}
+];
+var i=0,skor=0,kunci=false,urut=[];
+function $(x){return document.getElementById(x);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function acak(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t;}return a;}
+function mulai(){i=0;skor=0;$('quiz').classList.remove('hide');$('hasil').classList.add('hide');tampil();}
+function tampil(){kunci=false;var s=Q[i];$('no').textContent='Soal '+(i+1)+' dari '+Q.length;$('prog').style.width=(i/Q.length*100)+'%';
+  $('had').innerHTML=esc(s.h)+'<div class="rawi">'+esc(s.r)+'</div>';$('tanya').textContent=s.q;$('fb').textContent='';$('next').classList.add('hide');$('skorTop').textContent='Skor: '+skor;
+  urut=acak(s.o.map(function(t,k){return {t:t,b:k===s.a};}));
+  $('opts').innerHTML=urut.map(function(x,k){return '<button class="opt" onclick="pilih('+k+')">'+esc(x.t)+'</button>';}).join('');}
+function pilih(k){if(kunci)return;kunci=true;var btn=$('opts').children;
+  for(var j=0;j<btn.length;j++){btn[j].disabled=true;if(urut[j].b)btn[j].classList.add('ok');}
+  if(urut[k].b){skor++;$('fb').textContent='✅ Benar! Masya Allah.';$('fb').style.color='#059669';}
+  else{btn[k].classList.add('no');$('fb').textContent='❌ Belum tepat. Jawaban benar ditandai hijau.';$('fb').style.color='#DC2626';}
+  $('skorTop').textContent='Skor: '+skor;$('next').textContent=(i===Q.length-1)?'Lihat Hasil 🏆':'Lanjut ➡️';$('next').classList.remove('hide');}
+function lanjut(){i++;if(i>=Q.length){selesai();}else tampil();}
+function selesai(){$('prog').style.width='100%';$('quiz').classList.add('hide');$('hasil').classList.remove('hide');
+  var b=skor>=5?3:skor>=3?2:skor>=1?1:0;$('bintang').textContent='⭐'.repeat(b)+'☆'.repeat(3-b);$('skorAkhir').textContent=skor+' / '+Q.length;
+  $('pesan').textContent=skor===Q.length?'Sempurna! Hadiah: Bintang Hafidz Cilik 🏅':skor>=3?'Bagus! Ayo ulangi untuk nilai sempurna.':'Semangat! Coba lagi ya.';}
+$('cta').href='https://wa.me/6285263700456?text='+encodeURIComponent('Halo IZUHA COMPANY, saya sudah coba demo Game Hafalan Hadist Anak. Saya mau pesan versi aslinya, boleh info detail dan harganya?');
+mulai();
+</script>
+</body>
+</html>
