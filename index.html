@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0284C7">
+<meta name="theme-color" content="#0077B6">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32.png">
 <link rel="apple-touch-icon" href="icon/apple-touch-icon.png">
@@ -18,6 +18,8 @@
 <meta property="og:url" content="https://izuha-company.vercel.app">
 <meta property="og:image" content="https://izuha-company.vercel.app/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
@@ -25,7 +27,7 @@
 *{box-sizing:border-box}
 :root{--bg:#EDE9FE;--p:#7C3AED;--g1:#7C3AED;--g2:#4F46E5;--g3:#059669;--deep:#4C1D95;--bd:#DDD6FE;--soft:#EDE9FE;--soft2:#F5F3FF;--card:#fff;--tx:#111827}
 body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:100px}
-body.t-izuha{--bg:#EDE9FE;--p:#7C3AED;--g1:#7C3AED;--g2:#4F46E5;--g3:#059669;--deep:#4C1D95;--bd:#DDD6FE;--soft:#EDE9FE;--soft2:#F5F3FF}body.t-ocean{--bg:#E0F2FE;--p:#0284C7;--g1:#0284C7;--g2:#0891B2;--g3:#06B6D4;--deep:#0C4A6E;--bd:#BAE6FD;--soft:#E0F2FE;--soft2:#F0F9FF}body.t-emerald{--bg:#ECFDF5;--p:#059669;--g1:#059669;--g2:#10B981;--g3:#14B8A6;--deep:#064E3B;--bd:#A7F3D0;--soft:#D1FAE5;--soft2:#ECFDF5}body.t-sunset{--bg:#FFF7ED;--p:#EA580C;--g1:#F97316;--g2:#EF4444;--g3:#DB2777;--deep:#7C2D12;--bd:#FED7AA;--soft:#FFEDD5;--soft2:#FFF7ED}body.t-pink{--bg:#FDF2F8;--p:#DB2777;--g1:#EC4899;--g2:#D946EF;--g3:#8B5CF6;--deep:#831843;--bd:#FBCFE8;--soft:#FCE7F3;--soft2:#FDF2F8}body.t-aurora{--bg:#F0FDFA;--p:#0D9488;--g1:#0D9488;--g2:#6366F1;--g3:#A855F7;--deep:#134E4A;--bd:#99F6E4;--soft:#CCFBF1;--soft2:#F0FDFA}body.t-gold{--bg:#FFFBEB;--p:#B45309;--g1:#EAB308;--g2:#F59E0B;--g3:#F97316;--deep:#713F12;--bd:#FDE68A;--soft:#FEF3C7;--soft2:#FFFBEB}body.t-midnight{--bg:#020617;--p:#6366F1;--g1:#1E1B4B;--g2:#4338CA;--g3:#0EA5E9;--deep:#312E81;--bd:#C7D2FE;--soft:#E0E7FF;--soft2:#EEF2FF;--card:#1E293B;--tx:#fff}
+body.t-izuha{--bg:#EDE9FE;--p:#7C3AED;--g1:#7C3AED;--g2:#4F46E5;--g3:#059669;--deep:#4C1D95;--bd:#DDD6FE;--soft:#EDE9FE;--soft2:#F5F3FF}body.t-ocean{--bg:#EAF6FB;--p:#0077B6;--g1:#0077B6;--g2:#0A8DB5;--g3:#3CC4E6;--deep:#023E8A;--bd:#CAF0F8;--soft:#E3F6FC;--soft2:#F2FBFE}body.t-emerald{--bg:#ECFDF5;--p:#059669;--g1:#059669;--g2:#10B981;--g3:#14B8A6;--deep:#064E3B;--bd:#A7F3D0;--soft:#D1FAE5;--soft2:#ECFDF5}body.t-sunset{--bg:#FFF7ED;--p:#EA580C;--g1:#F97316;--g2:#EF4444;--g3:#DB2777;--deep:#7C2D12;--bd:#FED7AA;--soft:#FFEDD5;--soft2:#FFF7ED}body.t-pink{--bg:#FDF2F8;--p:#DB2777;--g1:#EC4899;--g2:#D946EF;--g3:#8B5CF6;--deep:#831843;--bd:#FBCFE8;--soft:#FCE7F3;--soft2:#FDF2F8}body.t-aurora{--bg:#F0FDFA;--p:#0D9488;--g1:#0D9488;--g2:#6366F1;--g3:#A855F7;--deep:#134E4A;--bd:#99F6E4;--soft:#CCFBF1;--soft2:#F0FDFA}body.t-gold{--bg:#FFFBEB;--p:#B45309;--g1:#EAB308;--g2:#F59E0B;--g3:#F97316;--deep:#713F12;--bd:#FDE68A;--soft:#FEF3C7;--soft2:#FFFBEB}body.t-midnight{--bg:#020617;--p:#6366F1;--g1:#1E1B4B;--g2:#4338CA;--g3:#0EA5E9;--deep:#312E81;--bd:#C7D2FE;--soft:#E0E7FF;--soft2:#EEF2FF;--card:#1E293B;--tx:#fff}
 .header{padding:16px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));color:#fff}
 .header h1{margin:0;font-size:21px;font-weight:900}.header p{margin:4px 0 0;font-size:12px;opacity:.9}
 .htop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -99,58 +101,224 @@ body.preview-on .pubbar{display:block}
 .themes.big button{flex:1 1 44%;padding:14px 8px;font-size:13px}
 #err{display:none;background:#EF4444;color:#fff;padding:12px;border-radius:12px;font-size:12px;margin-top:12px}
 .footer{text-align:center;font-size:11px;opacity:.55;margin-top:14px;line-height:1.6}
+/* ===== IZUHA V5 - gaya dasbor ala Lynk, biru ocean ===== */
+:root{--bg:#EAF6FB;--p:#0077B6;--g1:#0077B6;--g2:#0A8DB5;--g3:#3CC4E6;--deep:#023E8A;--bd:#CAF0F8;--soft:#E3F6FC;--soft2:#F2FBFE;--card:#fff;--tx:#0F2A3D;--mut:#5B7488}
+body.t-ocean{--bg:#EAF6FB;--p:#0077B6;--g1:#0077B6;--g2:#0A8DB5;--g3:#3CC4E6;--deep:#023E8A;--bd:#CAF0F8;--soft:#E3F6FC;--soft2:#F2FBFE}
+html{-webkit-text-size-adjust:100%}
+body{font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);background-image:radial-gradient(520px 320px at -10% -5%,rgba(60,196,230,.28),transparent 70%),radial-gradient(480px 360px at 110% 38%,rgba(0,119,182,.12),transparent 70%);background-attachment:fixed;color:var(--tx);padding-bottom:96px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+:focus-visible{outline:3px solid var(--g3);outline-offset:2px}
+.topbar{position:sticky;top:0;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:rgba(234,246,251,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ib{width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--deep);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(2,62,138,.12)}
+.lg{display:flex;flex-direction:column;align-items:center;line-height:1}
+.lg b{font-size:23px;font-weight:900;letter-spacing:.5px;color:var(--deep)}
+.lg small{font-size:10px;font-weight:800;letter-spacing:3px;color:var(--g2);margin-top:2px}
+#scrim{position:fixed;inset:0;background:rgba(2,30,60,.45);z-index:140;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+#drawer{position:fixed;top:0;bottom:0;left:0;width:min(84vw,320px);z-index:150;background:linear-gradient(175deg,var(--g1) 0%,var(--g2) 62%,var(--g2) 100%);color:#fff;transform:translateX(-102%);visibility:hidden;transition:transform .28s cubic-bezier(.22,.8,.3,1),visibility .28s;display:flex;flex-direction:column;overflow:hidden;box-shadow:8px 0 30px rgba(2,30,60,.25)}
+#drawer::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.1);right:-110px;bottom:60px;pointer-events:none}
+#drawer::after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.08);left:-40px;top:-40px;pointer-events:none}
+body.menu-open #drawer{transform:none;visibility:visible}
+body.menu-open #scrim{opacity:1;visibility:visible}
+body.menu-open{overflow:hidden}
+.dh{display:flex;align-items:center;gap:14px;padding:18px 18px 8px;position:relative;z-index:1}
+.dh .xbtn{background:none;border:0;color:#fff;cursor:pointer;padding:4px;display:flex}
+.dh .xbtn svg{width:26px;height:26px}
+.dh .lg b{color:#fff;font-size:24px}.dh .lg small{color:rgba(255,255,255,.85)}
+#nav{position:static;display:block;background:none;border:0;padding:6px 14px 10px;overflow-y:auto;flex:1;z-index:1;position:relative}
+#nav .sec{font-size:12px;font-weight:800;letter-spacing:.6px;color:rgba(255,255,255,.8);margin:16px 6px 6px}
+#nav button{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;color:#fff;font:inherit;font-size:15px;font-weight:700;padding:12px 14px;border-radius:14px;cursor:pointer;text-align:left;margin:2px 0}
+#nav button:hover{background:rgba(255,255,255,.14)}
+#nav button.on{background:#fff;color:var(--deep);box-shadow:0 6px 18px rgba(2,30,60,.18)}
+#nav button span{display:inline;font-size:inherit;flex:1}
+#nav button em{font-style:normal;font-size:10px;font-weight:900;background:#F25C54;color:#fff;border-radius:999px;padding:3px 8px}
+.dfoot{position:relative;z-index:1;padding:12px 18px 16px;border-top:1px solid rgba(255,255,255,.22);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px}
+.dfoot .badge-fb{margin:0}
+.wrap{padding:6px 14px 14px;max-width:620px}
+.card{border-radius:20px;padding:18px;box-shadow:0 8px 26px rgba(2,62,138,.08);border:1px solid rgba(202,240,248,.7)}
+.card h2{font-size:19px;font-weight:900;color:var(--deep)}.card h3{font-size:16px;font-weight:900;color:var(--deep)}
+.card p{opacity:1;color:var(--mut)}
+.title{background:none;border:0;border-radius:0;padding:6px 2px 12px;margin:0;font-size:21px;font-weight:900;color:var(--deep)}
+body.t-midnight .title{color:var(--deep)}
+.back{display:inline-flex;align-items:center;gap:4px;border:0;background:#fff;color:var(--deep);padding:8px 14px;box-shadow:0 2px 10px rgba(2,62,138,.12)}
+.btn{border-radius:14px;padding:12px 16px;font-size:13px;font-weight:800;transition:transform .12s,filter .12s}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:scale(.98)}
+.g{background:var(--p)}.d{background:var(--deep)}.a{background:#F4A62A;color:#2B1B00}.r{background:#E5484D}
+.btn.full{padding:15px;border-radius:14px}
+input,select,textarea{border:1.5px solid var(--bd);background:var(--soft2);border-radius:14px;padding:13px 14px;font-family:inherit;color:var(--tx)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g2);box-shadow:0 0 0 4px rgba(60,196,230,.25);background:#fff}
+.badge-fb{margin-top:0;font-size:11px;padding:4px 10px;background:rgba(255,255,255,.2);color:#fff}
+.badge-fb.ok{background:#fff;color:#04406B}
+.bd{background:var(--soft);color:var(--deep);font-weight:800}
+.bd.gr{background:#DDF7EC;color:#065F46}
+.price{color:var(--p);font-weight:900}
+.filter button{border:0;background:var(--soft);color:var(--deep);padding:9px 14px;font-weight:800;font-family:inherit}
+.filter button.on{background:var(--p);color:#fff}
+.box{border:1px solid var(--bd);border-radius:16px;background:var(--soft2)}
+.step .n{background:var(--p)}
+.step{background:var(--soft2);border:1px solid var(--bd)}
+.hint{background:var(--soft2);border:1.5px solid var(--bd)}.hint p{color:var(--mut)}
+.warn{background:#FFF6E0;border:1.5px solid #F4A62A;color:#4A3300;border-radius:16px}
+.pubbar{background:var(--soft);border:1.5px solid var(--g3);color:var(--deep)}
+.chat{background:var(--soft2);border:1.5px solid var(--bd)}.chat .o{background:#D8F1FA}
+.banner{margin:4px 0 16px}
+.bn-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bn-track::-webkit-scrollbar{display:none}
+.bn{flex:0 0 100%;scroll-snap-align:center;position:relative;overflow:hidden;min-height:150px;padding:22px 20px;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.bn::after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.13);right:-50px;bottom:-70px}
+.bn::before{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.1);right:90px;top:-40px}
+.bn b{font-size:22px;font-weight:900;line-height:1.15;max-width:78%;position:relative;z-index:1}
+.bn span{font-size:13px;font-weight:600;max-width:72%;position:relative;z-index:1;color:rgba(255,255,255,.95)}
+.bn button{align-self:flex-start;margin-top:8px;border:0;background:#fff;color:var(--deep);font:inherit;font-size:13px;font-weight:800;padding:9px 16px;border-radius:999px;cursor:pointer;position:relative;z-index:1}
+.bn.s1{background:linear-gradient(120deg,#0077B6,#0A8DB5)}
+.bn.s2{background:linear-gradient(120deg,#023E8A,#0077B6)}
+.bn.s3{background:linear-gradient(120deg,#0A6C8F,#0A8DB5)}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dots i{width:7px;height:7px;border-radius:99px;background:#9ED8EA;transition:width .2s,background .2s}
+.dots i.on{width:22px;background:var(--p)}
+.acct-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.acct-h h3{font-size:19px;color:var(--mut);font-weight:800}
+.chip-out{border:1.5px solid var(--g2);color:var(--g1);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:6px}
+.me{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:999px;padding:8px 10px}
+.av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g3));color:#fff;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mi{min-width:0;flex:1}.mi b{display:block;font-size:15px;color:var(--tx)}.mi span{display:block;font-size:12.5px;color:var(--g1);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh{width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--g1);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.lead{font-weight:800;color:var(--tx)!important;margin:14px 0 8px!important;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--bd);background:#fff;border-radius:10px;padding:9px 12px;font:inherit;font-size:13px;font-weight:700;color:var(--tx);cursor:pointer}
+.chips button svg{width:17px;height:17px;color:var(--g1)}
+.chips em{font-style:normal;font-size:10px;font-weight:900;background:#F25C54;color:#fff;border-radius:6px;padding:2px 6px}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:18px;margin-bottom:12px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;box-shadow:0 10px 28px rgba(0,119,182,.28)}
+.hero::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.12);right:-70px;bottom:-90px}
+.hero-t{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.hex{width:62px;height:70px;background:rgba(255,255,255,.95);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hex span{width:50px;height:57px;background:linear-gradient(160deg,var(--g1),var(--deep));clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:17px}
+.hero h3{color:#fff!important;font-size:20px}.hero p{color:rgba(255,255,255,.92)!important;margin:2px 0 0;font-size:13px;font-weight:700}
+.hero input{margin-top:14px;background:#fff;border:0;position:relative;z-index:1;font-weight:600}
+.hero .note{color:rgba(255,255,255,.9);opacity:1;position:relative;z-index:1}
+.gridp,.gridm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;background:none;box-shadow:none;border-radius:0;padding:0}
+.gi{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border-radius:18px;padding:14px 12px;box-shadow:0 6px 20px rgba(2,62,138,.07);border:1px solid rgba(202,240,248,.7);cursor:pointer;min-width:0;transition:transform .12s}
+.gi:active{transform:scale(.98)}
+.gi .c{width:44px;height:44px;margin:0;font-size:inherit;flex-shrink:0;background:var(--soft);color:var(--g1)}
+.gi .c svg{width:22px;height:22px}
+.gi b{font-size:14px;color:var(--tx);line-height:1.2}.gi span{font-size:11.5px;opacity:1;color:var(--mut);display:block;margin-top:2px;font-weight:600}
+.gi div+div{min-width:0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tiles div{background:var(--soft2);border:1px solid var(--bd);border-radius:16px;padding:12px 8px;text-align:center;min-width:0}
+.tiles span{display:block;font-size:12px;color:var(--mut);font-weight:700}
+.tiles b{display:block;font-size:20px;font-weight:900;color:var(--deep);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.themes button{border-radius:12px;font-family:inherit}
+.themes button.on{border-color:#fff;outline:3px solid var(--deep)}
+#waf{right:16px;bottom:20px;width:56px;height:56px;background:linear-gradient(135deg,var(--g1),var(--g3));box-shadow:0 8px 22px rgba(0,119,182,.4);color:#fff}
+#waf svg{width:26px;height:26px}
+#splash{background:linear-gradient(175deg,#023E8A,#0077B6 55%,#0A8DB5)}
+#splash .hex{width:92px;height:104px;margin-bottom:6px}
+#splash .hex span{width:76px;height:86px;font-size:28px}
+#splash h1{font-weight:900;letter-spacing:.5px}
+#splash button{color:var(--deep);font-family:inherit}
+#toast{bottom:92px;border-radius:14px;background:var(--deep)}
+.footer{opacity:1;color:var(--mut);margin-top:18px}
+@media (min-width:760px){body{padding-bottom:40px}.wrap{max-width:560px}}
+@media (prefers-reduced-motion:reduce){#drawer,#scrim,.dots i,.btn,.gi{transition:none}}
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M5 12H3l9-9 9 9h-2"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></symbol>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2"/><circle cx="17" cy="19" r="2"/><path d="M17 17H6V3H4"/><path d="M6 5l14 1-1 7H6"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L18.5 9.5a2.8 2.8 0 0 0-4-4L4 16v4"/><path d="M13.5 6.5l4 4"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 19a9 9 0 0 1 9 0 9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0 9 9 0 0 1 9 0"/><path d="M3 6v13"/><path d="M12 6v13"/><path d="M21 6v13"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M9 8h1M9 12h1M9 16h1M14 8h1M14 12h1M14 16h1"/><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 17.75l-6.17 3.25 1.18-6.87-5-4.87 6.9-1L12 2.5l3.09 6.26 6.9 1-5 4.87 1.18 6.87z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 20l1.3-3.9A8.5 8 0 1 1 8 19l-5 1"/><path d="M8 10h8M8 14h5"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10 9.5v5l4-2.5z"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 21a9 9 0 0 1 0-18c5 0 9 3.6 9 8 0 1.1-.5 2.1-1.3 2.8-.8.8-2 1.2-3.2 1.2h-2.5a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"/><circle cx="8.5" cy="10.5" r=".6"/><circle cx="12" cy="7.5" r=".6"/><circle cx="15.5" cy="10.5" r=".6"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M10.3 4.3c.4-1.8 2.9-1.8 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 0 0 1 2.6c1.8.4 1.8 2.9 0 3.4a1.7 1.7 0 0 0-1.1 2.6c.9 1.5-.8 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1c-.4 1.8-2.9 1.8-3.4 0a1.7 1.7 0 0 0-2.6-1.1c-1.5.9-3.3-.8-2.4-2.4a1.7 1.7 0 0 0-1-2.6c-1.8-.4-1.8-2.9 0-3.4a1.7 1.7 0 0 0 1.1-2.6C4.9 6 6.6 4.2 8.2 5.1c1 .6 2.3.1 2.6-1"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2-3 2"/><path d="M9 7h6M9 11h6M9 15h4"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><path d="M6 8h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2"/><path d="M12 8V4"/><circle cx="9" cy="13" r=".7"/><circle cx="15" cy="13" r=".7"/><path d="M10 16.5h4"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M5 6v.01M5 12v.01M5 18v.01"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-2"/><path d="M9 12h12l-3-3"/><path d="M18 15l3-3"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M21 12c-2.4 4-5.4 6-9 6s-6.6-2-9-6c2.4-4 5.4-6 9-6s6.6 2 9 6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M7 11l5 5 5-5"/><path d="M12 4v12"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M16 18a2 2 0 0 1 2 2 2 2 0 0 1 2-2 2 2 0 0 1-2-2 2 2 0 0 1-2 2M16 6a2 2 0 0 1 2 2 2 2 0 0 1 2-2 2 2 0 0 1-2-2 2 2 0 0 1-2 2M9 18a6 6 0 0 1 6-6 6 6 0 0 1-6-6 6 6 0 0 1-6 6 6 6 0 0 1 6 6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></symbol>
+</defs></svg>
 <div id="splash">
-  <div style="font-size:52px">🚀</div>
+  <div class="hex"><span>IZ</span></div>
   <h1 style="font-size:30px;margin:8px 0 0">IZUHA COMPANY</h1>
   <p style="opacity:.95">Bismillahirrahmanirrahim<br>Software House<br>Jual Aplikasi &amp; Game Edukasi</p>
-  <button onclick="masuk()">▶ BUKA IZUHA</button>
+  <button onclick="masuk()">Buka IZUHA</button>
 </div>
 
-<div class="marquee"><span>✨ IZUHA COMPANY - SOFTWARE HOUSE &nbsp;•&nbsp; APLIKASI JUAL BELI, GAME EDUKASI, DAN REQUEST CUSTOM &nbsp;•&nbsp; DARI PEKANBARU, RIAU &nbsp;•&nbsp; OWNER: SAIDIN &nbsp;•&nbsp; ✨</span></div>
+<header class="topbar">
+  <button class="ib" onclick="bukaMenu()" aria-label="Buka menu"><svg class="i" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  <div class="lg"><b>IZUHA</b><small>COMPANY</small></div>
+  <button class="ib" onclick="bagikanSitus()" aria-label="Bagikan link IZUHA"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg></button>
+</header>
 
-<div class="header">
-  <div class="htop">
-    <div><h1>IZUHA COMPANY</h1><p>Software House • Jual Aplikasi &amp; Game Edukasi • V4.0</p><span id="fbBadge" class="badge-fb">⏳ Cek Firebase...</span></div>
-    <div style="text-align:right"><div style="font-size:11px">Owner: SAIDIN</div>
-      <div class="hbtns"><button onclick="lihatPublik()">👀 Publik</button><button onclick="showTab('dash')">🏠 Dashboard</button><button class="lo" onclick="logout()">🔓 Logout</button></div>
-    </div>
-  </div>
-  <div class="stats"><div><b id="sK">-</b><span>KATALOG</span></div><div><b id="sO">-</b><span>ORDER</span></div><div><b id="sQ">-</b><span>QUOTATION</span></div><div><b id="sM">-</b><span>OMSET</span></div></div>
-</div>
+<div id="scrim" onclick="tutupMenu()"></div>
+<aside id="drawer" aria-label="Menu utama">
+  <div class="dh"><button class="xbtn" onclick="tutupMenu()" aria-label="Tutup menu"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><div class="lg"><b>IZUHA</b><small>COMPANY</small></div></div>
+  <nav id="nav"></nav>
+  <div class="dfoot"><span id="fbBadge" class="badge-fb">Cek Firebase...</span><span>V5.0 &bull; Owner: SAIDIN</span></div>
+</aside>
 
 <div class="wrap">
-<div class="pubbar">👀 Mode PREVIEW: ini tampilan yang dilihat pembeli. Kamu masih login sebagai Owner.</div>
+<div class="pubbar">Mode PREVIEW: ini tampilan yang dilihat pembeli. Kamu masih login sebagai Owner.</div>
 
 <!-- ===== PUBLIK ===== -->
 <div id="tab-home" class="tab show">
-  <div class="title"><span>🏠 HOME - IZUHA COMPANY</span></div>
-  <div class="card" style="border-left:6px solid var(--p)"><h3>👋 Selamat Datang di IZUHA COMPANY</h3><p style="font-size:14px;margin:8px 0 0">Kami menjual <b>aplikasi jual beli, game edukasi, dan request aplikasi sesuai kebutuhan</b> kamu.</p></div>
-  <div class="card hint"><b style="font-size:14px">🔍 Cari aplikasi</b>
-    <input id="qHome" placeholder="Cari: galon, kasir, game..." oninput="cari(this.value)">
-    <p class="note" style="color:#92400E">Contoh: ketik "galon" untuk melihat Depot Air Galon</p>
-    <div id="hasilHome"></div></div>
-  <div class="gridp">
-    <div class="gi" onclick="showTab('katalog')"><div class="c" style="background:#E9D5FF">🛒</div><b>Lihat Katalog</b><span id="jmlK">Aplikasi</span></div>
-    <div class="gi" onclick="showTab('request')"><div class="c" style="background:#FCE7F3">📝</div><b>Request Custom</b><span>Sesuai Kebutuhan</span></div>
-    <div class="gi" onclick="showTab('cek')"><div class="c" style="background:#FEF3C7">📦</div><b>Cek Order</b><span>Pakai Kode</span></div>
-    <div class="gi" onclick="showTab('tentang')"><div class="c" style="background:#D1FAE5">🏢</div><b>Tentang Kami</b><span>Profil IZUHA</span></div>
-    <div class="gi" onclick="showTab('nilai')"><div class="c" style="background:#DBEAFE">⭐</div><b>Nilai Kami</b><span id="nilaiSub">Beri Penilaian</span></div>
-    <div class="gi" onclick="showTab('kritik')"><div class="c" style="background:var(--soft)">💬</div><b>Kritik &amp; Saran</b><span>Masukan Buat Kami</span></div>
-    <div class="gi" onclick="showTab('demo')"><div class="c" style="background:#CCFBF1">🎮</div><b>Demo Aplikasi</b><span>Minta Demo</span></div>
-    <div class="gi" onclick="showTab('cara')"><div class="c" style="background:#FFEDD5">📖</div><b>Cara Order</b><span>4 Langkah</span></div>
-    <div class="gi" onclick="bukaTema()"><div class="c" style="background:#FDE68A">🎨</div><b>Ganti Tema</b><span>Pilih Warna</span></div>
+  <div class="banner">
+    <div class="bn-track" id="bnTrack">
+      <div class="bn s1"><b>Aplikasi siap pakai untuk usahamu</b><span>Galon, kasir warung, laundry. Semua dari HP.</span><button onclick="showTab('katalog')">Lihat katalog</button></div>
+      <div class="bn s2"><b>Game edukasi untuk anak</b><span>Belajar hadist dan hafalan jadi menyenangkan.</span><button onclick="showTab('demo')">Coba demo</button></div>
+      <div class="bn s3"><b>Butuh aplikasi sendiri?</b><span>Ceritakan kebutuhanmu, kami buatkan.</span><button onclick="showTab('request')">Request custom</button></div>
+    </div>
+    <div class="dots" id="bnDots"><i class="on"></i><i></i><i></i></div>
   </div>
-  <div class="card"><h3>✅ Syarat &amp; Garansi Singkat</h3><p style="font-size:13px;margin:6px 0 0"><b>Revisi:</b> 2x gratis (nama, warna, logo).<br><b>Support:</b> 7 hari setelah aplikasi jadi, lewat WA.<br><b>Bayar:</b> Cash / Transfer, konfirmasi ke Owner dulu. Jangan transfer ke nomor lain.<br><b>Proyek jadi:</b> Depot Air Galon (contoh No.1).</p></div>
+
+  <div class="card">
+    <div class="acct-h"><h3>Profil</h3><span class="chip-out">Software House</span></div>
+    <div class="me"><div class="av">IZ</div><div class="mi"><b>IZUHA COMPANY</b><span>izuha-company.vercel.app</span></div><button class="sh" onclick="bagikanSitus()" aria-label="Bagikan link"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg></button></div>
+    <p class="lead">Mulai dari sini</p>
+    <div class="chips">
+      <button onclick="showTab('request')"><svg class="i" aria-hidden="true"><use href="#i-sparkle"/></svg>Request custom <em>BARU</em></button>
+      <button onclick="showTab('katalog')"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg>Katalog</button>
+      <button onclick="showTab('cek')"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg>Cek order</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-t"><div class="hex"><span>IZ</span></div><div><h3>Cari aplikasi</h3><p><span id="jmlK">Aplikasi</span> siap dipesan</p></div></div>
+    <input id="qHome" placeholder="Cari: galon, kasir, game..." oninput="cari(this.value)" aria-label="Cari aplikasi">
+    <p class="note">Contoh: ketik "galon" untuk melihat Depot Air Galon</p>
+  </div>
+  <div id="hasilHome"></div>
+
+  <div class="gridp">
+    <div class="gi" onclick="showTab('katalog')"><div class="c"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg></div><div><b>Katalog</b><span>Semua aplikasi</span></div></div>
+    <div class="gi" onclick="showTab('request')"><div class="c"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg></div><div><b>Request custom</b><span>Sesuai kebutuhan</span></div></div>
+    <div class="gi" onclick="showTab('cek')"><div class="c"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg></div><div><b>Cek order</b><span>Pakai kode lacak</span></div></div>
+    <div class="gi" onclick="showTab('demo')"><div class="c"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></div><div><b>Demo aplikasi</b><span>Coba dulu</span></div></div>
+    <div class="gi" onclick="showTab('cara')"><div class="c"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></div><div><b>Cara order</b><span>4 langkah</span></div></div>
+    <div class="gi" onclick="showTab('tentang')"><div class="c"><svg class="i" aria-hidden="true"><use href="#i-building"/></svg></div><div><b>Tentang kami</b><span>Profil IZUHA</span></div></div>
+    <div class="gi" onclick="showTab('nilai')"><div class="c"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg></div><div><b>Nilai kami</b><span id="nilaiSub">Beri penilaian</span></div></div>
+    <div class="gi" onclick="showTab('kritik')"><div class="c"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></div><div><b>Kritik dan saran</b><span>Masukan buat kami</span></div></div>
+    <div class="gi" onclick="bukaTema()"><div class="c"><svg class="i" aria-hidden="true"><use href="#i-palette"/></svg></div><div><b>Ganti tema</b><span>Pilih warna</span></div></div>
+  </div>
+  <div class="card"><h3>Syarat &amp; Garansi Singkat</h3><p style="font-size:13px;margin:6px 0 0"><b>Revisi:</b> 2x gratis (nama, warna, logo).<br><b>Support:</b> 7 hari setelah aplikasi jadi, lewat WA.<br><b>Bayar:</b> Cash / Transfer, konfirmasi ke Owner dulu. Jangan transfer ke nomor lain.<br><b>Proyek jadi:</b> Depot Air Galon (contoh No.1).</p></div>
 </div>
 
 <div id="tab-katalog" class="tab">
-  <div class="title"><span>🛒 KATALOG</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="title"><span>Katalog</span><button class="back" onclick="goBack()"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Kembali</button></div>
   <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>KATALOG APLIKASI IZUHA</h2><button class="btn g ownerOnly" onclick="formKatalog()">+ Tambah</button></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2>Katalog aplikasi IZUHA</h2><button class="btn g ownerOnly" onclick="formKatalog()">+ Tambah</button></div>
     <input id="qKat" placeholder="Cari: galon, kasir, game..." oninput="cari(this.value)">
     <div class="filter" id="filterBar"><button class="on" data-f="all">Semua</button><button data-f="penjualan">Aplikasi Penjualan</button><button data-f="game">Game Edukasi</button><button data-f="custom">Custom</button></div>
     <p class="note" id="infoKat"></p>
@@ -158,18 +326,18 @@ body.preview-on .pubbar{display:block}
   </div>
   <div id="katList"></div>
   <div id="loginBox" class="card hidden">
-    <h3>🔐 Owner Login</h3>
+    <h3>Owner Login</h3>
     <p style="font-size:12px">Login pakai Email + Password akun Firebase Owner.</p>
     <input type="email" id="lEmail" placeholder="Email Owner" autocomplete="username">
     <input type="password" id="lPass" placeholder="Password" autocomplete="current-password">
     <button class="btn full" onclick="login()">Buka Mode Owner</button>
-    <button class="btn a full" style="margin-top:8px" onclick="resetPass()">📧 Lupa Password? Kirim Reset ke Email</button>
+    <button class="btn a full" style="margin-top:8px" onclick="resetPass()">Lupa Password? Kirim Reset ke Email</button>
     <p id="lErr" style="color:#DC2626;display:none;text-align:center;font-size:13px"></p>
   </div>
 </div>
 
 <div id="tab-request" class="tab">
-  <div class="title"><span>📝 REQUEST CUSTOM</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="title"><span>Request custom</span><button class="back" onclick="goBack()"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Kembali</button></div>
   <div class="card"><h2>Mau Aplikasi Custom?</h2>
     <p style="font-size:13px">Ceritakan kebutuhanmu. Form ini membuka WhatsApp Owner dan kamu dapat <b>Kode Lacak</b> untuk cek status.</p>
     <input id="rNama" placeholder="Nama kamu" maxlength="50">
@@ -177,103 +345,104 @@ body.preview-on .pubbar{display:block}
     <select id="rJenis"><option>Aplikasi Penjualan</option><option>Game Edukasi</option><option>Custom Request - Aplikasi Apapun</option></select>
     <textarea id="rDesc" placeholder="Mau aplikasi seperti apa?" maxlength="500"></textarea>
     <input id="rBudget" placeholder="Budget (boleh kosong): 1jt / 500rb / 1.500.000" maxlength="30">
-    <button class="btn g full" onclick="kirimRequest()">📤 KIRIM REQUEST VIA WA</button>
+    <button class="btn g full" onclick="kirimRequest()">Kirim request via WA</button>
     <div id="hasilReq"></div>
   </div>
 </div>
 
 <div id="tab-cek" class="tab">
-  <div class="title"><span>📦 CEK STATUS ORDER</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="title"><span>Cek status order</span><button class="back" onclick="goBack()"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Kembali</button></div>
   <div class="card"><h2>Lacak Pesanan Kamu</h2><p style="font-size:13px">Masukkan <b>Kode Lacak</b> (contoh: IZ-4K7P) yang diberikan Owner atau muncul setelah kamu kirim request.</p>
     <input id="cKode" placeholder="Kode Lacak, contoh IZ-4K7P" maxlength="12" style="text-transform:uppercase">
-    <button class="btn full" onclick="cekOrder()">🔍 CEK STATUS</button>
+    <button class="btn full" onclick="cekOrder()">Cek status</button>
     <div id="hasilCek" style="margin-top:12px"></div></div>
 </div>
 
 <div id="tab-cara" class="tab">
-  <div class="title"><span>📖 CARA ORDER</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="title"><span>Cara order</span><button class="back" onclick="goBack()"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Kembali</button></div>
   <div class="card">
-    <div class="step"><div class="n">1</div><div><b>🛒 Pilih Katalog / Request Custom</b><p style="font-size:13px;margin:4px 0 0">Pilih aplikasi yang cocok, atau ceritakan kebutuhanmu lewat Request Custom.</p></div></div>
-    <div class="step"><div class="n">2</div><div><b>🟢 Klik Order via WA</b><p style="font-size:13px;margin:4px 0 0">WhatsApp Owner terbuka dengan pesan yang sudah terisi, tinggal kirim.</p></div></div>
-    <div class="step"><div class="n">3</div><div><b>💬 Chat + Konfirmasi Harga</b><p style="font-size:13px;margin:4px 0 0">Owner memberi demo dan konfirmasi harga final. Harga katalog adalah harga awal.</p></div></div>
-    <div class="step"><div class="n">4</div><div><b>💰 Bayar, Aplikasi Jadi</b><p style="font-size:13px;margin:4px 0 0">Cash / Transfer setelah konfirmasi Owner. Setelah lunas, link aplikasi dikirim.</p></div></div>
+    <div class="step"><div class="n">1</div><div><b>Pilih Katalog / Request Custom</b><p style="font-size:13px;margin:4px 0 0">Pilih aplikasi yang cocok, atau ceritakan kebutuhanmu lewat Request Custom.</p></div></div>
+    <div class="step"><div class="n">2</div><div><b>Klik Order via WA</b><p style="font-size:13px;margin:4px 0 0">WhatsApp Owner terbuka dengan pesan yang sudah terisi, tinggal kirim.</p></div></div>
+    <div class="step"><div class="n">3</div><div><b>Chat + Konfirmasi Harga</b><p style="font-size:13px;margin:4px 0 0">Owner memberi demo dan konfirmasi harga final. Harga katalog adalah harga awal.</p></div></div>
+    <div class="step"><div class="n">4</div><div><b>Bayar, Aplikasi Jadi</b><p style="font-size:13px;margin:4px 0 0">Cash / Transfer setelah konfirmasi Owner. Setelah lunas, link aplikasi dikirim.</p></div></div>
   </div>
-  <div class="card"><h3>❓ Sering Ditanya</h3><p style="font-size:13px;margin:6px 0 0"><b>Berapa lama jadinya?</b><br>Katalog siap pakai 1-3 hari, custom 3-7 hari tergantung rumitnya.<br><br><b>Bisa revisi?</b><br>Bisa, 2x gratis (nama, warna, logo).<br><br><b>Bayarnya gimana?</b><br>Cash / Transfer, konfirmasi ke Owner dulu.<br><br><b>Bisa nego harga?</b><br>Bisa. Tekan tombol 💬 Tawar di samping harga aplikasi, tulis harga yang kamu mau. Harga final dikonfirmasi Owner lewat WA.<br><br><b>Apa yang saya dapat?</b><br>Aplikasi jadi + link, panduan pakai, dan revisi 2x gratis.</p></div>
-  <div class="row"><button class="btn" style="flex:1;padding:14px" onclick="showTab('katalog')">🛒 PILIH KATALOG</button><button class="btn g" style="flex:1;padding:14px" onclick="waUmum()">💬 TANYA VIA WA</button></div>
+  <div class="card"><h3>Sering Ditanya</h3><p style="font-size:13px;margin:6px 0 0"><b>Berapa lama jadinya?</b><br>Katalog siap pakai 1-3 hari, custom 3-7 hari tergantung rumitnya.<br><br><b>Bisa revisi?</b><br>Bisa, 2x gratis (nama, warna, logo).<br><br><b>Bayarnya gimana?</b><br>Cash / Transfer, konfirmasi ke Owner dulu.<br><br><b>Bisa nego harga?</b><br>Bisa. Tekan tombol Tawar di samping harga aplikasi, tulis harga yang kamu mau. Harga final dikonfirmasi Owner lewat WA.<br><br><b>Apa yang saya dapat?</b><br>Aplikasi jadi + link, panduan pakai, dan revisi 2x gratis.</p></div>
+  <div class="row"><button class="btn" style="flex:1;padding:14px" onclick="showTab('katalog')">Pilih katalog</button><button class="btn g" style="flex:1;padding:14px" onclick="waUmum()">Tanya via WA</button></div>
 </div>
 
 <div id="tab-tentang" class="tab">
-  <div class="title"><span>🏢 TENTANG KAMI</span><button class="back" onclick="goBack()">← Back</button></div>
-  <div class="card" style="border-top:5px solid var(--p)"><h2>IZUHA COMPANY</h2><p style="font-size:14px;margin-top:8px">Software House dari Pekanbaru, Riau, berdiri sejak <b>November 2026</b>.<br><br><b>Owner:</b> SAIDIN<br><b>Visi:</b> Aplikasi yang gampang dipakai semua orang, dari tukang galon sampai anak SD.<br><br>✅ Aplikasi Jual Beli (Galon, Kasir Warung, Laundry, Barber, Bengkel, Pulsa)<br>✅ Game Edukasi (Hadist, Hijaiyah, Matematika, Surah Pendek)<br>✅ Request Custom</p><button class="btn" style="margin-top:10px" onclick="showTab('katalog')">🛒 Lihat Katalog</button></div>
+  <div class="title"><span>Tentang kami</span><button class="back" onclick="goBack()"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Kembali</button></div>
+  <div class="card" style="border-top:5px solid var(--p)"><h2>IZUHA company</h2><p style="font-size:14px;margin-top:8px">Software House dari Pekanbaru, Riau, berdiri sejak <b>November 2026</b>.<br><br><b>Owner:</b> SAIDIN<br><b>Visi:</b> Aplikasi yang gampang dipakai semua orang, dari tukang galon sampai anak SD.<br><br>Aplikasi Jual Beli (Galon, Kasir Warung, Laundry, Barber, Bengkel, Pulsa)<br>Game Edukasi (Hadist, Hijaiyah, Matematika, Surah Pendek)<br>Request Custom</p><button class="btn" style="margin-top:10px" onclick="showTab('katalog')">Lihat Katalog</button></div>
 </div>
 
 <div id="tab-nilai" class="tab">
-  <div class="title"><span>⭐ NILAI KAMI</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="title"><span>Nilai kami</span><button class="back" onclick="goBack()"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Kembali</button></div>
   <div class="card" style="text-align:center"><div id="nilaiRingkas"></div></div>
   <div class="card"><h2>Beri Nilai untuk IZUHA</h2><p style="font-size:13px">IZUHA baru mulai, jadilah yang pertama memberi nilai jujur. Nilaimu akan tampil setelah disetujui Owner.</p>
     <div style="text-align:center;margin:12px 0"><span id="stars"></span><div id="bintangLbl" class="note">Klik bintang untuk menilai</div></div>
     <input id="nNama" placeholder="Nama kamu" maxlength="50">
     <textarea id="nKomen" placeholder="Komen jujur kamu tentang IZUHA..." maxlength="300"></textarea>
-    <button class="btn a full" onclick="kirimNilai()">⭐ KIRIM NILAI</button></div>
-  <div class="card"><h3>💬 Testimoni Pelanggan</h3><div id="nilaiList" style="margin-top:8px"><p style="font-size:13px;margin:6px 0 0">Belum ada testimoni.</p></div></div>
+    <button class="btn a full" onclick="kirimNilai()">Kirim nilai</button></div>
+  <div class="card"><h3>Testimoni Pelanggan</h3><div id="nilaiList" style="margin-top:8px"><p style="font-size:13px;margin:6px 0 0">Belum ada testimoni.</p></div></div>
 </div>
 
 <div id="tab-kritik" class="tab">
-  <div class="title"><span>💬 KRITIK &amp; SARAN</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="title"><span>Kritik &amp; saran</span><button class="back" onclick="goBack()"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Kembali</button></div>
   <div class="card"><h2>Kritik &amp; Saran Buat IZUHA</h2><p style="font-size:13px">Masukanmu dikirim ke WA Owner dan tersimpan di Dashboard Owner.</p>
     <input id="kNama" placeholder="Nama kamu" maxlength="50">
     <select id="kJenis"><option>Kritik</option><option>Saran</option><option>Keluhan</option><option>Pujian</option></select>
     <textarea id="kIsi" placeholder="Tulis kritik / saran kamu..." maxlength="500"></textarea>
-    <button class="btn g full" onclick="kirimKritik()">📤 KIRIM KE WA OWNER</button></div>
+    <button class="btn g full" onclick="kirimKritik()">Kirim ke WA owner</button></div>
 </div>
 
 <div id="tab-demo" class="tab">
-  <div class="title"><span>🎮 DEMO APLIKASI</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="title"><span>Demo aplikasi</span><button class="back" onclick="goBack()"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Kembali</button></div>
   <div class="card"><h2>Minta Demo Dulu!</h2><p style="font-size:13px">Aplikasi bertanda <b>BISA DICOBA</b> langsung bisa kamu coba dari HP, tanpa daftar dan tanpa install. Yang lain, minta demonya lewat WA.</p></div>
   <div id="demoList"></div>
 </div>
 
 <!-- ===== OWNER ===== -->
 <div id="tab-dash" class="tab ownerOnly">
-  <div class="title"><span>🏠 DASHBOARD OWNER</span></div>
-  <div class="card" style="border-top:5px solid #F59E0B"><h3>👑 Mode Owner Aktif</h3><p style="font-size:13px;margin:6px 0 0" id="ownerMail"></p>
-    <div class="row"><button class="btn d" onclick="lihatPublik()">👀 Lihat Publik</button><button class="btn d" onclick="exportData()">📥 Backup</button><button class="btn g" onclick="bagikanKatalog()">📤 Bagikan Katalog</button><button class="btn r" onclick="logout()">🔓 Logout</button></div></div>
-  <div class="card"><b style="font-size:12px">🎨 GANTI TEMA</b><div class="themes" id="themeBtns" style="margin-top:8px"></div></div>
+  <div class="title"><span>Dashboard owner</span></div>
+  <div class="card" style="border-top:5px solid #F59E0B"><h3>Mode Owner Aktif</h3><p style="font-size:13px;margin:6px 0 0" id="ownerMail"></p>
+    <div class="row"><button class="btn d" onclick="lihatPublik()">Lihat Publik</button><button class="btn d" onclick="exportData()">Backup</button><button class="btn g" onclick="bagikanKatalog()">Bagikan Katalog</button><button class="btn r" onclick="logout()">Logout</button></div></div>
+  <div class="card"><b style="font-size:12px">GANTI TEMA</b><div class="themes" id="themeBtns" style="margin-top:8px"></div></div>
+  <div class="card"><h3>Ringkasan</h3><div class="tiles"><div><span>Katalog</span><b id="sK">-</b></div><div><span>Order</span><b id="sO">-</b></div><div><span>Quotation</span><b id="sQ">-</b></div><div><span>Omset</span><b id="sM">-</b></div></div></div>
   <div class="gridm">
-    <div class="gi" onclick="showTab('katalog')"><div class="c" style="background:var(--p);color:#fff">🛒</div><b>Katalog</b><span>Kelola Produk</span></div>
-    <div class="gi" onclick="showTab('order')"><div class="c" style="background:#DB2777;color:#fff">📥</div><b>Order</b><span>Kelola Order</span></div>
-    <div class="gi" onclick="showTab('quote')"><div class="c" style="background:#059669;color:#fff">💰</div><b>Quotation</b><span>Penawaran</span></div>
-    <div class="gi" onclick="showTab('req')"><div class="c" style="background:#F59E0B;color:#fff">📝</div><b>Request</b><span>Masuk, Kritik, Nilai</span></div>
-    <div class="gi" onclick="showTab('ai')"><div class="c" style="background:#2563EB;color:#fff">🤖</div><b>Tim AI</b><span>9 Asisten</span></div>
-    <div class="gi" onclick="showTab('log')"><div class="c" style="background:#0D9488;color:#fff">📜</div><b>Log</b><span>Activity Log</span></div>
+    <div class="gi" onclick="showTab('katalog')"><div class="c"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg></div><div><b>Katalog</b><span>Kelola Produk</span></div></div>
+    <div class="gi" onclick="showTab('order')"><div class="c"><svg class="i" aria-hidden="true"><use href="#i-box"/></svg></div><div><b>Order</b><span>Kelola Order</span></div></div>
+    <div class="gi" onclick="showTab('quote')"><div class="c"><svg class="i" aria-hidden="true"><use href="#i-receipt"/></svg></div><div><b>Quotation</b><span>Penawaran</span></div></div>
+    <div class="gi" onclick="showTab('req')"><div class="c"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></div><div><b>Request</b><span>Masuk, Kritik, Nilai</span></div></div>
+    <div class="gi" onclick="showTab('ai')"><div class="c"><svg class="i" aria-hidden="true"><use href="#i-bot"/></svg></div><div><b>Tim AI</b><span>9 Asisten</span></div></div>
+    <div class="gi" onclick="showTab('log')"><div class="c"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></div><div><b>Log</b><span>Activity Log</span></div></div>
   </div>
 </div>
 
 <div id="tab-order" class="tab ownerOnly">
-  <div class="title"><span>📥 ORDER</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="title"><span>Order</span><button class="back" onclick="goBack()"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Kembali</button></div>
   <div class="card"><h2>Buat Order Baru</h2>
     <input id="oNama" placeholder="Nama Pemesan" maxlength="50"><input id="oWA" placeholder="No WA Pemesan (08xxx)" maxlength="20" inputmode="tel">
     <select id="oJenis"><option>Aplikasi Penjualan</option><option>Game Edukasi</option><option>Custom Request - Aplikasi Apapun</option></select>
     <textarea id="oDesc" placeholder="Mau aplikasi apa?" maxlength="500"></textarea>
     <input id="oBudget" placeholder="Budget: 1jt / 500rb / 1.500.000" maxlength="30">
-    <button class="btn a full" onclick="buatOrder()">BUAT ORDER + DRAFT PENAWARAN</button></div>
+    <button class="btn a full" onclick="buatOrder()">Buat order + draft penawaran</button></div>
   <div id="orderList"></div>
 </div>
 
 <div id="tab-quote" class="tab ownerOnly">
-  <div class="title"><span>💰 QUOTATION</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="title"><span>Quotation</span><button class="back" onclick="goBack()"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Kembali</button></div>
   <div class="card"><h2>Penawaran Harga</h2><p style="font-size:12px">Sistem membuat draft, OWNER yang menyetujui. Setiap quotation menempel ke order-nya.</p><div id="quoteList" style="margin-top:12px"></div></div>
 </div>
 
 <div id="tab-req" class="tab ownerOnly">
-  <div class="title"><span>📝 REQUEST, KRITIK &amp; NILAI MASUK</span><button class="back" onclick="goBack()">← Back</button></div>
-  <div class="card"><h3>📥 Request Masuk</h3><div id="reqList" style="margin-top:8px"></div></div>
-  <div class="card"><h3>⭐ Penilaian</h3><div id="nilaiOwner" style="margin-top:8px"></div></div>
-  <div class="card"><h3>💬 Kritik &amp; Saran</h3><div id="kritList" style="margin-top:8px"></div></div>
+  <div class="title"><span>Request, kritik &amp; nilai masuk</span><button class="back" onclick="goBack()"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Kembali</button></div>
+  <div class="card"><h3>Request Masuk</h3><div id="reqList" style="margin-top:8px"></div></div>
+  <div class="card"><h3>Penilaian</h3><div id="nilaiOwner" style="margin-top:8px"></div></div>
+  <div class="card"><h3>Kritik &amp; Saran</h3><div id="kritList" style="margin-top:8px"></div></div>
 </div>
 
 <div id="tab-ai" class="tab ownerOnly">
-  <div class="title"><span>🤖 TIM AI</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="title"><span>Tim AI</span><button class="back" onclick="goBack()"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Kembali</button></div>
   <div class="warn">RULES: 1) Owner bos tertinggi 2) AI dilarang tentukan harga final 3) AI dilarang janji ke pembeli 4) AI dilarang kirim penawaran tanpa approval Owner 5) Data tidak ada → "Data tidak ditemukan" 6) Nomor WA pembeli tidak dikirim ke AI.</div>
   <div class="card">
     <div style="display:flex;justify-content:space-between"><h3>TIM AI</h3><span id="aiLbl" class="bd gr">AI CEO Aktif</span></div>
@@ -284,16 +453,15 @@ body.preview-on .pubbar{display:block}
 </div>
 
 <div id="tab-log" class="tab ownerOnly">
-  <div class="title"><span>📜 ACTIVITY LOG</span><button class="back" onclick="goBack()">← Back</button></div>
+  <div class="title"><span>Activity log</span><button class="back" onclick="goBack()"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg>Kembali</button></div>
   <div class="card"><h3>50 Aktivitas Terakhir</h3><div id="logList" style="margin-top:10px"></div></div>
 </div>
 
 <div id="err"></div>
-<div class="footer"><b>IZUHA COMPANY - SOFTWARE HOUSE</b><br>Berdiri Sejak November 2026 • Owner: SAIDIN • V4.0</div>
+<div class="footer"><b>IZUHA COMPANY - SOFTWARE HOUSE</b><br>Berdiri sejak November 2026 &bull; Owner: SAIDIN &bull; V5.0</div>
 </div>
 
-<a id="waf" href="https://wa.me/6285263700456?text=Halo%20IZUHA%20COMPANY%2C%20saya%20mau%20tanya%20aplikasi" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
-<div id="nav"></div>
+<a id="waf" href="https://wa.me/6285263700456?text=Halo%20IZUHA%20COMPANY%2C%20saya%20mau%20tanya%20aplikasi" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></a>
 <div id="modal" class="hidden"><div class="card" id="modalBody"></div></div>
 <div id="toast"></div>
 
@@ -385,23 +553,36 @@ function lihatPublik(){S.preview=true;updateUI();showTab('home');}
 // ===== UI =====
 function masuk(){try{var a=new Audio('audio/bismillah.mp3');a.play().catch(function(){});}catch(e){}$('splash').style.display='none';}
 function updateUI(){var b=document.body;b.classList.toggle('owner-on',S.owner);b.classList.toggle('preview-on',S.preview&&S.owner);buildNav();renderAll();}
+function IC(n){return '<svg class="i" aria-hidden="true"><use href="#i-'+n+'"/></svg>';}
 function buildNav(){var asOwner=S.owner&&!S.preview;
-  var it=asOwner?[['dash','🏠','Home'],['katalog','🛒','Katalog'],['order','📥','Order'],['quote','💰','Quotation'],['req','📝','Request']]
-                :[['home','🏠','Home'],['katalog','🛒','Katalog'],['request','📝','Request'],[S.owner?'dash':'login','⚙️',S.owner?'Dashboard':'Setting']];
-  $('nav').innerHTML=it.map(function(x){return '<button data-n="'+x[0]+'" class="'+(x[0]===S.tab?'on':'')+'"><span>'+x[1]+'</span>'+x[2]+'</button>';}).join('');}
+  var main=asOwner?[['dash','home','Dashboard'],['katalog','cart','Katalog'],['order','box','Order'],['quote','receipt','Quotation'],['req','chat','Request dan masukan'],['ai','bot','Tim AI'],['log','list','Activity log']]
+    :[['home','home','Home'],['katalog','cart','Katalog'],['request','edit','Request custom','BARU'],['cek','box','Cek order'],['demo','play','Demo aplikasi'],['cara','book','Cara order'],['tentang','building','Tentang kami'],['nilai','star','Nilai kami'],['kritik','chat','Kritik dan saran']];
+  var act=[['bukaTema()','palette','Ganti tema']];
+  if(asOwner){act.push(['lihatPublik()','eye','Lihat tampilan publik']);act.push(['exportData()','download','Backup data']);act.push(['logout()','logout','Keluar']);}
+  else if(S.owner){act.push(['showTab(\'dash\')','settings','Kembali ke dashboard']);act.push(['logout()','logout','Keluar']);}
+  else act.push(['showTab(\'login\')','settings','Login owner']);
+  var h='<div class="sec">MENU</div>'+main.map(function(x){return '<button data-n="'+x[0]+'" class="'+(x[0]===S.tab?'on':'')+'">'+IC(x[1])+'<span>'+x[2]+'</span>'+(x[3]?'<em>'+x[3]+'</em>':'')+'</button>';}).join('');
+  h+='<div class="sec">LAINNYA</div>'+act.map(function(x){return '<button type="button" onclick="'+x[0]+'">'+IC(x[1])+'<span>'+x[2]+'</span></button>';}).join('');
+  $('nav').innerHTML=h;}
+function bukaMenu(){document.body.classList.add('menu-open');}
+function tutupMenu(){document.body.classList.remove('menu-open');}
+function bagikanSitus(){var u=(location.protocol.indexOf('http')===0)?location.href.split('#')[0]:'https://izuha-company.vercel.app';
+  if(navigator.share){navigator.share({title:'IZUHA COMPANY',text:'Aplikasi dan game edukasi dari IZUHA COMPANY',url:u}).catch(function(){});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast('Link disalin');},function(){toast(u);});}
+  else toast(u);}
 function showTab(t,isBack){
   if(t==='login'){S.tab='katalog';showTab('katalog');$('loginBox').classList.remove('hidden');setTimeout(function(){$('loginBox').scrollIntoView({behavior:'smooth'});},100);return;}
   if(OWNER_TABS.indexOf(t)!==-1){if(!S.owner){toast('Khusus Owner. Login lewat Setting.');showTab('login');return;}if(S.preview){S.preview=false;updateUI();}}
   if(!isBack){if(S.hist[S.hist.length-1]!==t)S.hist.push(t);if(S.hist.length>20)S.hist.shift();}
   S.tab=t;document.querySelectorAll('.tab').forEach(function(el){el.classList.toggle('show',el.id==='tab-'+t);});buildNav();window.scrollTo(0,0);}
 function goBack(){if(S.hist.length>1){S.hist.pop();showTab(S.hist[S.hist.length-1],true);}else showTab(S.owner&&!S.preview?'dash':'home',true);}
-var THEMES=[['izuha','💜','IZUHA','#7C3AED','#059669'],['ocean','🌊','OCEAN','#0284C7','#06B6D4'],['emerald','🌿','EMERALD','#059669','#14B8A6'],['sunset','🌅','SUNSET','#F97316','#DB2777'],['pink','🌸','PINK','#EC4899','#8B5CF6'],['aurora','🔮','AURORA','#0D9488','#A855F7'],['gold','🌟','GOLD','#EAB308','#F97316'],['midnight','🌙','MIDNIGHT','#1E1B4B','#0EA5E9']];
-function renderThemes(){var h=THEMES.map(function(x){return '<button data-t="'+x[0]+'" class="'+(x[0]===S.tema?'on':'')+'" style="background:linear-gradient(90deg,'+x[3]+','+x[4]+')">'+x[1]+' '+x[2]+'</button>';}).join('');
+var THEMES=[['ocean','','OCEAN','#0077B6','#3CC4E6'],['izuha','','IZUHA','#7C3AED','#059669'],['emerald','','EMERALD','#059669','#14B8A6'],['sunset','','SUNSET','#F97316','#DB2777'],['pink','','PINK','#EC4899','#8B5CF6'],['aurora','','AURORA','#0D9488','#A855F7'],['gold','','GOLD','#EAB308','#F97316'],['midnight','','MIDNIGHT','#1E1B4B','#0EA5E9']];
+function renderThemes(){var h=THEMES.map(function(x){return '<button data-t="'+x[0]+'" class="'+(x[0]===S.tema?'on':'')+'" style="background:linear-gradient(90deg,'+x[3]+','+x[4]+')">'+x[2]+'</button>';}).join('');
   document.querySelectorAll('.themes').forEach(function(el){el.innerHTML=h;});}
 function setTema(t){if(!THEMES.some(function(x){return x[0]===t;}))t='ocean';S.tema=t;document.body.className=document.body.className.replace(/\bt-\w+/g,'').trim();document.body.classList.add('t-'+t);
   var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',THEMES.filter(function(x){return x[0]===t;})[0][3]);
   renderThemes();try{localStorage.setItem('izuha_tema2',t);}catch(e){}}
-function bukaTema(){modal('<h3>🎨 Ganti Tema</h3><p class="note">Pilih warna aplikasi sesukamu. Pilihan tersimpan di HP ini.</p><div class="themes big" style="margin-top:10px"></div><button class="btn full" onclick="tutup()">Selesai</button>');renderThemes();}
+function bukaTema(){modal('<h3>Ganti tema</h3><p class="note">Pilih warna aplikasi sesukamu. Pilihan tersimpan di HP ini.</p><div class="themes big" style="margin-top:10px"></div><button class="btn full" onclick="tutup()">Selesai</button>');renderThemes();}
 function cari(v){S.q=(v||'').toLowerCase().trim();if($('qHome')&&document.activeElement!==$('qHome'))$('qHome').value=v;if($('qKat')&&document.activeElement!==$('qKat'))$('qKat').value=v;
   clearTimeout(timer);timer=setTimeout(function(){renderKatalog();renderHasilHome();},200);}
 
@@ -414,7 +595,7 @@ function renderKatalog(){var l=filtered();$('infoKat').textContent='Menampilkan 
   $('seedBox').innerHTML=(S.owner&&S.fb&&!S.seeded)?'<div class="warn" style="margin:10px 0 0">Katalog masih bawaan. <button class="btn g" data-a="seed">☁️ Simpan Katalog Awal ke Cloud</button></div>':'';
   if(!l.length){$('katList').innerHTML='<div class="card"><p>😅 Tidak ketemu. Coba kata lain atau <b style="color:var(--p);cursor:pointer" onclick="showTab(\'request\')">Request Custom ➡️</b></p></div>';return;}
   $('katList').innerHTML=l.map(function(k){var pb=(S.owner&&!S.preview)?'<button class="btn a" data-a="qk" data-id="'+esc(k.id)+'">📄 Penawaran</button>':'';var pt=(S.owner&&!S.preview)?'':'<button class="btn a" data-a="twr" data-id="'+esc(k.id)+'">💬 Tawar</button>';var ob=(S.owner&&!S.preview)?'<button class="btn" data-a="cap" data-id="'+esc(k.id)+'">Caption</button>'+(S.seeded?'<button class="btn b" data-a="edk" data-id="'+esc(k.id)+'">✏️ Edit</button><button class="btn r" data-a="dlk" data-id="'+esc(k.id)+'">Hapus</button>':''):'';
-    return '<div class="card"><div class="kitem"><div class="ic">'+esc(k.icon)+'</div><div style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(k.nama)+'</b><span class="bd">'+esc(String(k.kat).toUpperCase())+'</span></div><p style="font-size:13px;margin:6px 0">'+esc(k.desc)+'</p><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+hargaHtml(k)+pb+pt+'</div><div class="row" style="margin:0"><button class="btn g" data-a="owa" data-id="'+esc(k.id)+'">🟢 Order via WA</button><button class="btn" data-a="shr" data-id="'+esc(k.id)+'">📤 Bagikan</button>'+ob+'</div></div></div></div></div>';}).join('');}
+    return '<div class="card"><div class="kitem"><div class="ic">'+esc(k.icon)+'</div><div style="flex:1"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(k.nama)+'</b><span class="bd">'+esc(String(k.kat).toUpperCase())+'</span></div><p style="font-size:13px;margin:6px 0">'+esc(k.desc)+'</p><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+hargaHtml(k)+pb+pt+'</div><div class="row" style="margin:0"><button class="btn g" data-a="owa" data-id="'+esc(k.id)+'">Order via WA</button><button class="btn" data-a="shr" data-id="'+esc(k.id)+'">📤 Bagikan</button>'+ob+'</div></div></div></div></div>';}).join('');}
 var DEMO_URL={'Depot Air Galon':'demo/galon.html','Game Hafalan Hadist Anak':'demo/hadist.html'};
 function renderDemo(){$('demoList').innerHTML=D.katalog.filter(function(k){return k.kat!=='custom';}).sort(function(a,b){return (DEMO_URL[b.nama]?1:0)-(DEMO_URL[a.nama]?1:0);}).map(function(k){var u=DEMO_URL[k.nama];
   var coba=u?'<a href="'+u+'" target="_blank" rel="noopener" class="btn g" style="text-decoration:none;display:inline-block">▶ Coba Demo</a> ':'';
@@ -592,7 +773,10 @@ $('lPass').addEventListener('keydown',function(e){if(e.key==='Enter')login();});
 $('aiIn').addEventListener('keydown',function(e){if(e.key==='Enter')kirimAI();});
 $('modal').addEventListener('click',function(e){if(e.target===this)tutup();});
 
-try{var tm='ocean';try{tm=localStorage.getItem('izuha_tema2')||'ocean';}catch(e){}setTema(tm);drawStars();initFirebase();updateUI();showTab('home');tambahChat('SYSTEM','Selamat datang di IZUHA V4.0. Pilih AI lalu beri perintah.');}
+document.getElementById('nav').addEventListener('click',function(e){if(e.target.closest('button'))tutupMenu();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')tutupMenu();});
+(function(){var t=$('bnTrack'),d=document.querySelectorAll('#bnDots i');if(!t)return;t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/(t.clientWidth||1));d.forEach(function(x,k){x.classList.toggle('on',k===i);});},{passive:true});})();
+try{var tm='ocean';try{tm=localStorage.getItem('izuha_tema2')||'ocean';}catch(e){}setTema(tm);drawStars();initFirebase();updateUI();showTab('home');tambahChat('SYSTEM','Selamat datang di IZUHA V5.0. Pilih AI lalu beri perintah.');}
 catch(e){var bx=$('err');bx.style.display='block';bx.textContent='ERROR saat memulai: '+e.message;}
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
