@@ -1,4 +1,4 @@
-export default async function handler(req, res) {
+module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Metode tidak diizinkan' });
   }
@@ -59,7 +59,6 @@ Jawablah sesuai peranmu (${role}) dengan bahasa Indonesia yang ringkas, cerdas, 
       return res.status(500).json({ error: 'AI tidak memberikan jawaban.' });
     }
 
-    // Deteksi otomatis apakah balasan berupa draft penawaran/caption
     const isDraft = /caption|penawaran|draft|promo/i.test(message);
 
     return res.status(200).json({
@@ -70,4 +69,4 @@ Jawablah sesuai peranmu (${role}) dengan bahasa Indonesia yang ringkas, cerdas, 
   } catch (error) {
     return res.status(500).json({ error: 'Gagal menghubungi server AI: ' + error.message });
   }
-}
+};
